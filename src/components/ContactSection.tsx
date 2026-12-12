@@ -152,14 +152,14 @@ export default function ContactSection() {
     <section id="contact" className="scroll-mt-20 py-20 sm:py-28 border-t border-slate-200/80 bg-white">
       <div className="max-w-7xl mx-auto px-4 sm:px-6">
         <Reveal>
-          <div className="max-w-2xl mb-12">
+          <div className="mb-12">
             <p className="text-xs font-semibold uppercase tracking-[0.18em] text-brand mb-2.5">
               05 / Liên hệ
             </p>
-            <h2 className="font-display text-3xl sm:text-5xl font-bold tracking-tight text-title leading-tight">
+            <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-title leading-tight">
               Kết nối cùng tôi
             </h2>
-            <p className="mt-3 text-slate-600">
+            <p className="mt-3 max-w-2xl text-slate-600">
               Bạn đang tìm kiếm người đồng hành cho chiến dịch sắp tới hay muốn thảo luận về định vị
               thương hiệu? Hãy gửi lời nhắn cho tôi.
             </p>

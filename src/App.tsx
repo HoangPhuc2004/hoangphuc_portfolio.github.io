@@ -346,14 +346,14 @@ export default function App() {
         >
           <div className="max-w-7xl mx-auto px-4 sm:px-6">
             <Reveal>
-              <div className="max-w-2xl mb-12">
+              <div className="mb-12">
                 <p className="text-xs font-semibold uppercase tracking-[0.18em] text-brand mb-2.5">
                   03 / Kỹ năng
                 </p>
-                <h2 className="font-display text-3xl sm:text-5xl font-bold tracking-tight text-title leading-tight">
+                <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-title leading-tight">
                   Năng lực & Công cụ sáng tạo
                 </h2>
-                <p className="mt-3 text-slate-600">
+                <p className="mt-3 max-w-2xl text-slate-600">
                   Sự giao thoa giữa tư duy chiến lược thương hiệu, nền tảng công cụ số và kỹ năng kể
                   chuyện giàu cảm xúc.
                 </p>
@@ -406,14 +406,14 @@ export default function App() {
           <div className="max-w-7xl mx-auto px-4 sm:px-6">
             <Reveal>
               <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
-                <div className="max-w-2xl">
+                <div>
                   <p className="text-xs font-semibold uppercase tracking-[0.18em] text-brand mb-2.5">
                     04 / Dự án & Chiến dịch
                   </p>
-                  <h2 className="font-display text-3xl sm:text-5xl font-bold tracking-tight text-title leading-tight">
+                  <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-title leading-tight">
                     Chiến dịch & Case Study tiêu biểu
                   </h2>
-                  <p className="mt-3 text-slate-600">
+                  <p className="mt-3 max-w-2xl text-slate-600">
                     Các chiến dịch truyền thông tích hợp đã thực hiện cùng thương hiệu, tập trung
                     vào độ phủ, mức độ gắn kết và hiệu quả tăng trưởng thực tế.
                   </p>
