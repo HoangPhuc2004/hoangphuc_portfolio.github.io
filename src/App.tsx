@@ -226,7 +226,7 @@ export default function App() {
                       <img
                         src={PROFILE.avatar}
                         alt={`Ảnh đại diện của ${PROFILE.fullName}`}
-                        className="w-full h-full object-cover object-top transition-transform duration-500 hover:scale-[1.03]"
+                        className="w-full h-full object-cover object-center transition-transform duration-500 hover:scale-[1.03]"
                       />
                     </div>
                     {/* Editorial Floating Tag */}
