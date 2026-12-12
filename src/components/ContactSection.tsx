@@ -159,7 +159,7 @@ export default function ContactSection() {
             <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-title leading-tight">
               Kết nối cùng tôi
             </h2>
-            <p className="mt-3 max-w-2xl text-slate-600">
+            <p className="mt-3 text-slate-600">
               Bạn đang tìm kiếm người đồng hành cho chiến dịch sắp tới hay muốn thảo luận về định vị
               thương hiệu? Hãy gửi lời nhắn cho tôi.
             </p>

@@ -250,7 +250,7 @@ export default function App() {
                 <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-title leading-tight">
                   Hành trình học thuật & Chứng chỉ
                 </h2>
-                <p className="mt-3 max-w-2xl text-slate-600">
+                <p className="mt-3 text-slate-600">
                   Nền tảng bài bản về Báo chí, Truyền thông, Marketing và Quan hệ Công chúng kết hợp
                   các chứng chỉ thực chiến quốc tế.
                 </p>
@@ -353,7 +353,7 @@ export default function App() {
                 <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-title leading-tight">
                   Năng lực & Công cụ sáng tạo
                 </h2>
-                <p className="mt-3 max-w-2xl text-slate-600">
+                <p className="mt-3 text-slate-600">
                   Sự giao thoa giữa tư duy chiến lược thương hiệu, nền tảng công cụ số và kỹ năng kể
                   chuyện giàu cảm xúc.
                 </p>
@@ -413,7 +413,7 @@ export default function App() {
                   <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-title leading-tight">
                     Chiến dịch & Case Study tiêu biểu
                   </h2>
-                  <p className="mt-3 max-w-2xl text-slate-600">
+                  <p className="mt-3 text-slate-600">
                     Các chiến dịch truyền thông tích hợp đã thực hiện cùng thương hiệu, tập trung
                     vào độ phủ, mức độ gắn kết và hiệu quả tăng trưởng thực tế.
                   </p>
