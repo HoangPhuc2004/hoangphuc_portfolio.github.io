@@ -96,8 +96,9 @@ export const PROFILE = {
         'kinh nghiệm ở vị trí trưởng ban Marketing tại SEE CLUB (thuộc đại học Kinh tế - Đại học Đà Nẵng)',
     },
     {
-      value: '5 chiến dịch',
-      label: 'với các chỉ số về tương tác, tiếp cận ấn tượng',
+      value: '5 tháng',
+      label:
+        'thực tập tại Rikkeisoft Đà Nẵng, đảm nhận các đầu việc về thiết kế và in ấn các ấn phẩm',
     },
   ],
 };
