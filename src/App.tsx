@@ -229,15 +229,6 @@ export default function App() {
                         className="w-full h-full object-cover object-center transition-transform duration-500 hover:scale-[1.03]"
                       />
                     </div>
-                    {/* Editorial Floating Tag */}
-                    <div className="absolute -bottom-4 -left-4 sm:-left-6 rounded-2xl bg-white/95 backdrop-blur-sm border border-sky/50 px-4 py-3 shadow-lg shadow-title/10">
-                      <p className="text-[11px] font-semibold uppercase tracking-wider text-brand">
-                        Brand Storytelling
-                      </p>
-                      <p className="text-xs font-medium text-title mt-0.5">
-                        Chiến lược & Cảm xúc thương hiệu
-                      </p>
-                    </div>
                   </div>
                 </div>
               </div>
