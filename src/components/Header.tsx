@@ -95,10 +95,10 @@ export default function Header({
                   type="button"
                   onClick={() => onNavigate(item.id)}
                   aria-current={isActive ? 'location' : undefined}
-                  className={`relative px-3.5 py-2 rounded-lg text-sm font-medium transition-all duration-200 cursor-pointer ${
+                  className={`relative px-3.5 py-2 rounded-lg text-sm transition-all duration-200 cursor-pointer ${
                     isActive
-                      ? 'text-title bg-sky-soft'
-                      : 'text-slate-600 hover:text-title hover:bg-brand-soft'
+                      ? 'text-title bg-sky-soft font-black'
+                      : 'text-slate-600 hover:text-title hover:bg-brand-soft font-bold'
                   }`}
                 >
                   {item.label}
@@ -143,10 +143,10 @@ export default function Header({
                   tabIndex={mobileOpen ? 0 : -1}
                   onClick={() => handleMobileLinkClick(item.id)}
                   aria-current={isActive ? 'location' : undefined}
-                  className={`w-full text-left px-4 py-3 rounded-xl text-sm font-medium transition-colors flex items-center justify-between cursor-pointer ${
+                  className={`w-full text-left px-4 py-3 rounded-xl text-sm transition-colors flex items-center justify-between cursor-pointer ${
                     isActive
-                      ? 'bg-sky-soft text-title font-semibold'
-                      : 'text-slate-700 hover:bg-brand-soft hover:text-title'
+                      ? 'bg-sky-soft text-title font-black'
+                      : 'text-slate-700 hover:bg-brand-soft hover:text-title font-bold'
                   }`}
                 >
                   <span>{item.label}</span>
