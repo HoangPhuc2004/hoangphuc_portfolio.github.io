@@ -68,21 +68,21 @@ export default function Header({
         ref={headerRef}
         className={`fixed top-0 inset-x-0 z-50 transition-all duration-300 ${
           isScrolled || mobileOpen
-            ? 'bg-[#fdfbf7]/92 backdrop-blur-md shadow-sm border-b border-stone-200/80'
-            : 'bg-[#fdfbf7]/80 backdrop-blur-sm border-b border-transparent'
+            ? 'bg-white/95 backdrop-blur-md shadow-sm border-b border-slate-200/80'
+            : 'bg-white/85 backdrop-blur-sm border-b border-transparent'
         }`}
       >
-        <div className="max-w-5xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
           {/* Brand / Logo */}
           <button
             type="button"
             onClick={handleLogoClick}
-            className="group inline-flex items-center gap-2.5 text-left rounded-lg py-1 pr-2 text-stone-900 hover:text-brand transition-colors cursor-pointer"
+            className="group inline-flex items-center gap-2.5 text-left rounded-lg py-1 pr-2 text-title hover:text-brand transition-colors cursor-pointer"
             aria-label="Về đầu trang"
           >
             <span
               aria-hidden="true"
-              className="w-2.5 h-2.5 rounded-full bg-brand ring-4 ring-warm/30 transition-transform duration-300 group-hover:scale-125"
+              className="w-2.5 h-2.5 rounded-full bg-brand ring-4 ring-sky/40 transition-transform duration-300 group-hover:scale-125"
             />
             <span className="font-bold text-base sm:text-lg tracking-tight">
               {PROFILE.brandName}
@@ -101,8 +101,8 @@ export default function Header({
                   aria-current={isActive ? 'location' : undefined}
                   className={`relative px-3.5 py-2 rounded-lg text-sm font-medium transition-all duration-200 cursor-pointer ${
                     isActive
-                      ? 'text-brand bg-brand-soft'
-                      : 'text-stone-600 hover:text-stone-900 hover:bg-stone-100/80'
+                      ? 'text-title bg-sky-soft'
+                      : 'text-slate-600 hover:text-title hover:bg-brand-soft'
                   }`}
                 >
                   {item.label}
@@ -121,7 +121,7 @@ export default function Header({
           <button
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
-            className="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-lg text-stone-700 hover:text-brand hover:bg-stone-100 transition-colors cursor-pointer"
+            className="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-lg text-title hover:text-brand hover:bg-brand-soft transition-colors cursor-pointer"
             aria-expanded={mobileOpen}
             aria-controls="mobile-nav-menu"
             aria-label={mobileOpen ? 'Đóng menu điều hướng' : 'Mở menu điều hướng'}
@@ -133,11 +133,11 @@ export default function Header({
         {/* Mobile Dropdown Navigation Panel */}
         <div
           id="mobile-nav-menu"
-          className={`md:hidden overflow-hidden transition-all duration-250 ease-out border-t border-stone-200/80 bg-[#fdfbf7] ${
+          className={`md:hidden overflow-hidden transition-all duration-250 ease-out border-t border-slate-200/80 bg-white ${
             mobileOpen ? 'max-h-96 opacity-100' : 'max-h-0 opacity-0 border-t-0 pointer-events-none'
           }`}
         >
-          <nav aria-label="Điều hướng di động" className="px-5 py-3 flex flex-col gap-1">
+          <nav aria-label="Điều hướng di động" className="px-4 py-3 flex flex-col gap-1">
             {NAV_ITEMS.map((item) => {
               const isActive = activeSection === item.id;
               return (
@@ -149,8 +149,8 @@ export default function Header({
                   aria-current={isActive ? 'location' : undefined}
                   className={`w-full text-left px-4 py-3 rounded-xl text-sm font-medium transition-colors flex items-center justify-between cursor-pointer ${
                     isActive
-                      ? 'bg-brand-soft text-brand font-semibold'
-                      : 'text-stone-700 hover:bg-stone-100 hover:text-stone-900'
+                      ? 'bg-sky-soft text-title font-semibold'
+                      : 'text-slate-700 hover:bg-brand-soft hover:text-title'
                   }`}
                 >
                   <span>{item.label}</span>
@@ -169,7 +169,7 @@ export default function Header({
         <div
           aria-hidden="true"
           onClick={() => setMobileOpen(false)}
-          className="fixed inset-0 z-40 bg-stone-950/25 backdrop-blur-[2px] md:hidden"
+          className="fixed inset-0 z-40 bg-slate-950/25 backdrop-blur-[2px] md:hidden"
         />
       )}
     </>

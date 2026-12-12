@@ -149,17 +149,17 @@ export default function ContactSection() {
   };
 
   return (
-    <section id="contact" className="scroll-mt-20 py-20 sm:py-28 border-t border-stone-200/80">
-      <div className="max-w-5xl mx-auto px-5 sm:px-8">
+    <section id="contact" className="scroll-mt-20 py-20 sm:py-28 border-t border-slate-200/80 bg-white">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6">
         <Reveal>
           <div className="max-w-2xl mb-12">
             <p className="text-xs font-semibold uppercase tracking-[0.18em] text-brand mb-2.5">
               05 / Liên hệ
             </p>
-            <h2 className="font-display text-3xl sm:text-5xl font-bold tracking-tight text-stone-900 leading-tight">
+            <h2 className="font-display text-3xl sm:text-5xl font-bold tracking-tight text-title leading-tight">
               Kết nối cùng tôi
             </h2>
-            <p className="mt-3 text-stone-600">
+            <p className="mt-3 text-slate-600">
               Bạn đang tìm kiếm người đồng hành cho chiến dịch sắp tới hay muốn thảo luận về định vị
               thương hiệu? Hãy gửi lời nhắn cho tôi.
             </p>
@@ -169,12 +169,12 @@ export default function ContactSection() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
           {/* Contact Form */}
           <Reveal className="lg:col-span-7" delay={60}>
-            <div className="bg-white rounded-3xl border border-stone-200/90 p-6 sm:p-8 shadow-xs">
-              <div className="mb-6 pb-5 border-b border-stone-100">
-                <p className="font-display italic text-xl sm:text-2xl font-semibold text-stone-900">
+            <div className="bg-white rounded-3xl border border-slate-200/90 p-6 sm:p-8 shadow-xs">
+              <div className="mb-6 pb-5 border-b border-slate-100">
+                <p className="font-display italic text-xl sm:text-2xl font-semibold text-title">
                   Cùng tạo nên câu chuyện cho thương hiệu của bạn
                 </p>
-                <p className="text-xs text-stone-500 mt-1">
+                <p className="text-xs text-slate-500 mt-1">
                   Phản hồi nhanh chóng trong vòng 24 giờ làm việc.
                 </p>
               </div>
@@ -185,14 +185,14 @@ export default function ContactSection() {
                   aria-live="polite"
                   className="py-8 text-center space-y-4"
                 >
-                  <div className="inline-flex items-center justify-center w-14 h-14 rounded-full bg-brand-soft text-brand">
+                  <div className="inline-flex items-center justify-center w-14 h-14 rounded-full bg-sky-soft text-title">
                     <CheckCircle2 className="w-7 h-7" />
                   </div>
                   <div className="space-y-1.5">
-                    <h3 className="text-xl font-bold text-stone-900">
+                    <h3 className="text-xl font-bold text-title">
                       {fallbackMailto ? 'Tin nhắn đã được chuẩn bị!' : 'Gửi tin nhắn thành công!'}
                     </h3>
-                    <p className="text-sm text-stone-600 max-w-md mx-auto">
+                    <p className="text-sm text-slate-600 max-w-md mx-auto">
                       {fallbackMailto
                         ? 'Bấm nút bên dưới để mở ứng dụng Email và gửi tin nhắn trực tiếp tới hộp thư của tôi.'
                         : 'Cảm ơn bạn đã liên hệ. Tôi đã nhận được thông tin và sẽ phản hồi qua email trong thời gian sớm nhất.'}
@@ -214,7 +214,7 @@ export default function ContactSection() {
                         setSubmitted(false);
                         setFallbackMailto(null);
                       }}
-                      className="inline-flex items-center justify-center px-5 py-2.5 rounded-xl border border-stone-200 text-sm font-medium text-stone-700 hover:border-brand/40 hover:text-brand transition-colors cursor-pointer"
+                      className="inline-flex items-center justify-center px-5 py-2.5 rounded-xl border border-slate-200 text-sm font-medium text-title hover:border-brand/50 hover:text-brand transition-colors cursor-pointer"
                     >
                       Gửi tin nhắn khác
                     </button>
@@ -225,7 +225,7 @@ export default function ContactSection() {
                   <div>
                     <label
                       htmlFor="contact-name"
-                      className="block text-sm font-medium text-stone-800 mb-1.5"
+                      className="block text-sm font-medium text-slate-800 mb-1.5"
                     >
                       Họ tên <span className="text-rose-600">*</span>
                     </label>
@@ -239,10 +239,10 @@ export default function ContactSection() {
                       onChange={(event) => handleChange('name', event.target.value)}
                       aria-invalid={Boolean(errors.name)}
                       aria-describedby={errors.name ? 'contact-name-error' : undefined}
-                      className={`w-full rounded-xl border px-4 py-3 text-sm text-stone-900 placeholder:text-stone-400 bg-canvas/70 transition-colors focus:bg-white ${
+                      className={`w-full rounded-xl border px-4 py-3 text-sm text-slate-900 placeholder:text-slate-400 bg-white transition-colors ${
                         errors.name
                           ? 'border-rose-400 focus:border-rose-500'
-                          : 'border-stone-200 hover:border-stone-300 focus:border-brand'
+                          : 'border-slate-200 hover:border-brand/50 focus:border-brand'
                       }`}
                     />
                     {errors.name && (
@@ -255,7 +255,7 @@ export default function ContactSection() {
                   <div>
                     <label
                       htmlFor="contact-email"
-                      className="block text-sm font-medium text-stone-800 mb-1.5"
+                      className="block text-sm font-medium text-slate-800 mb-1.5"
                     >
                       Email <span className="text-rose-600">*</span>
                     </label>
@@ -269,10 +269,10 @@ export default function ContactSection() {
                       onChange={(event) => handleChange('email', event.target.value)}
                       aria-invalid={Boolean(errors.email)}
                       aria-describedby={errors.email ? 'contact-email-error' : undefined}
-                      className={`w-full rounded-xl border px-4 py-3 text-sm text-stone-900 placeholder:text-stone-400 bg-canvas/70 transition-colors focus:bg-white ${
+                      className={`w-full rounded-xl border px-4 py-3 text-sm text-slate-900 placeholder:text-slate-400 bg-white transition-colors ${
                         errors.email
                           ? 'border-rose-400 focus:border-rose-500'
-                          : 'border-stone-200 hover:border-stone-300 focus:border-brand'
+                          : 'border-slate-200 hover:border-brand/50 focus:border-brand'
                       }`}
                     />
                     {errors.email && (
@@ -285,7 +285,7 @@ export default function ContactSection() {
                   <div>
                     <label
                       htmlFor="contact-message"
-                      className="block text-sm font-medium text-stone-800 mb-1.5"
+                      className="block text-sm font-medium text-slate-800 mb-1.5"
                     >
                       Nội dung <span className="text-rose-600">*</span>
                     </label>
@@ -298,10 +298,10 @@ export default function ContactSection() {
                       onChange={(event) => handleChange('message', event.target.value)}
                       aria-invalid={Boolean(errors.message)}
                       aria-describedby={errors.message ? 'contact-message-error' : undefined}
-                      className={`w-full rounded-xl border px-4 py-3 text-sm text-stone-900 placeholder:text-stone-400 bg-canvas/70 transition-colors focus:bg-white resize-y ${
+                      className={`w-full rounded-xl border px-4 py-3 text-sm text-slate-900 placeholder:text-slate-400 bg-white transition-colors resize-y ${
                         errors.message
                           ? 'border-rose-400 focus:border-rose-500'
-                          : 'border-stone-200 hover:border-stone-300 focus:border-brand'
+                          : 'border-slate-200 hover:border-brand/50 focus:border-brand'
                       }`}
                     />
                     {errors.message && (
@@ -349,10 +349,10 @@ export default function ContactSection() {
 
           {/* Contact Info & Social Links */}
           <Reveal className="lg:col-span-5" delay={140}>
-            <div className="bg-white rounded-3xl border border-stone-200/90 p-6 sm:p-8 shadow-xs space-y-8">
+            <div className="bg-white rounded-3xl border border-slate-200/90 p-6 sm:p-8 shadow-xs space-y-8">
               <div className="space-y-1">
-                <h3 className="text-lg font-bold text-stone-900">Thông tin liên hệ</h3>
-                <p className="text-sm text-stone-500">
+                <h3 className="text-lg font-bold text-title">Thông tin liên hệ</h3>
+                <p className="text-sm text-slate-500">
                   Bạn cũng có thể liên hệ trực tiếp qua các kênh bên dưới.
                 </p>
               </div>
@@ -360,16 +360,16 @@ export default function ContactSection() {
               <div className="space-y-4">
                 <a
                   href={`mailto:${PROFILE.email}`}
-                  className="group flex items-start gap-4 p-3.5 -mx-3.5 rounded-xl hover:bg-sand/60 transition-colors"
+                  className="group flex items-start gap-4 p-3.5 -mx-3.5 rounded-xl hover:bg-brand-soft transition-colors"
                 >
-                  <span className="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-brand-soft text-brand shrink-0 group-hover:bg-brand group-hover:text-white transition-colors">
+                  <span className="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-sky-soft text-title shrink-0 group-hover:bg-brand group-hover:text-white transition-colors">
                     <Mail className="w-4 h-4" />
                   </span>
                   <div className="min-w-0">
-                    <p className="text-xs font-medium uppercase tracking-wider text-stone-400">
+                    <p className="text-xs font-medium uppercase tracking-wider text-slate-400">
                       Email
                     </p>
-                    <p className="text-sm font-medium text-stone-800 group-hover:text-brand transition-colors break-all">
+                    <p className="text-sm font-medium text-slate-800 group-hover:text-title transition-colors break-all">
                       {PROFILE.email}
                     </p>
                   </div>
@@ -377,36 +377,36 @@ export default function ContactSection() {
 
                 <a
                   href={`tel:${PROFILE.phone.replace(/\s+/g, '')}`}
-                  className="group flex items-start gap-4 p-3.5 -mx-3.5 rounded-xl hover:bg-sand/60 transition-colors"
+                  className="group flex items-start gap-4 p-3.5 -mx-3.5 rounded-xl hover:bg-brand-soft transition-colors"
                 >
-                  <span className="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-warm-soft text-warm shrink-0 group-hover:bg-warm group-hover:text-white transition-colors">
+                  <span className="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-brand-soft text-brand shrink-0 group-hover:bg-brand group-hover:text-white transition-colors">
                     <Phone className="w-4 h-4" />
                   </span>
                   <div>
-                    <p className="text-xs font-medium uppercase tracking-wider text-stone-400">
+                    <p className="text-xs font-medium uppercase tracking-wider text-slate-400">
                       Điện thoại
                     </p>
-                    <p className="text-sm font-medium text-stone-800 group-hover:text-brand transition-colors">
+                    <p className="text-sm font-medium text-slate-800 group-hover:text-title transition-colors">
                       {PROFILE.phone}
                     </p>
                   </div>
                 </a>
 
                 <div className="flex items-start gap-4 p-3.5 -mx-3.5">
-                  <span className="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-stone-100 text-stone-600 shrink-0">
+                  <span className="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-sky-soft text-title shrink-0">
                     <MapPin className="w-4 h-4" />
                   </span>
                   <div>
-                    <p className="text-xs font-medium uppercase tracking-wider text-stone-400">
+                    <p className="text-xs font-medium uppercase tracking-wider text-slate-400">
                       Địa điểm
                     </p>
-                    <p className="text-sm font-medium text-stone-800">{PROFILE.location}</p>
+                    <p className="text-sm font-medium text-slate-800">{PROFILE.location}</p>
                   </div>
                 </div>
               </div>
 
-              <div className="pt-6 border-t border-stone-100 space-y-3">
-                <p className="text-xs font-semibold uppercase tracking-wider text-stone-400">
+              <div className="pt-6 border-t border-slate-100 space-y-3">
+                <p className="text-xs font-semibold uppercase tracking-wider text-slate-400">
                   Mạng xã hội
                 </p>
                 <div className="flex flex-wrap items-center gap-2.5">
@@ -415,7 +415,7 @@ export default function ContactSection() {
                     target="_blank"
                     rel="noreferrer"
                     aria-label="LinkedIn"
-                    className="inline-flex items-center justify-center w-11 h-11 rounded-xl border border-stone-200 bg-white text-stone-600 hover:border-brand hover:bg-brand hover:text-white hover:-translate-y-0.5 transition-all duration-200"
+                    className="inline-flex items-center justify-center w-11 h-11 rounded-xl border border-slate-200 bg-white text-title hover:border-brand hover:bg-brand hover:text-white hover:-translate-y-0.5 transition-all duration-200"
                   >
                     <LinkedInIcon />
                   </a>
@@ -424,7 +424,7 @@ export default function ContactSection() {
                     target="_blank"
                     rel="noreferrer"
                     aria-label="Facebook"
-                    className="inline-flex items-center justify-center w-11 h-11 rounded-xl border border-stone-200 bg-white text-stone-600 hover:border-brand hover:bg-brand hover:text-white hover:-translate-y-0.5 transition-all duration-200"
+                    className="inline-flex items-center justify-center w-11 h-11 rounded-xl border border-slate-200 bg-white text-title hover:border-brand hover:bg-brand hover:text-white hover:-translate-y-0.5 transition-all duration-200"
                   >
                     <FacebookIcon />
                   </a>
@@ -433,7 +433,7 @@ export default function ContactSection() {
                     target="_blank"
                     rel="noreferrer"
                     aria-label="Instagram"
-                    className="inline-flex items-center justify-center w-11 h-11 rounded-xl border border-stone-200 bg-white text-stone-600 hover:border-brand hover:bg-brand hover:text-white hover:-translate-y-0.5 transition-all duration-200"
+                    className="inline-flex items-center justify-center w-11 h-11 rounded-xl border border-slate-200 bg-white text-title hover:border-brand hover:bg-brand hover:text-white hover:-translate-y-0.5 transition-all duration-200"
                   >
                     <InstagramIcon />
                   </a>
@@ -442,7 +442,7 @@ export default function ContactSection() {
                     target="_blank"
                     rel="noreferrer"
                     aria-label="TikTok"
-                    className="inline-flex items-center justify-center w-11 h-11 rounded-xl border border-stone-200 bg-white text-stone-600 hover:border-brand hover:bg-brand hover:text-white hover:-translate-y-0.5 transition-all duration-200"
+                    className="inline-flex items-center justify-center w-11 h-11 rounded-xl border border-slate-200 bg-white text-title hover:border-brand hover:bg-brand hover:text-white hover:-translate-y-0.5 transition-all duration-200"
                   >
                     <TikTokIcon />
                   </a>
@@ -451,7 +451,7 @@ export default function ContactSection() {
                     target="_blank"
                     rel="noreferrer"
                     aria-label="Behance"
-                    className="inline-flex items-center justify-center w-11 h-11 rounded-xl border border-stone-200 bg-white text-stone-600 hover:border-brand hover:bg-brand hover:text-white hover:-translate-y-0.5 transition-all duration-200"
+                    className="inline-flex items-center justify-center w-11 h-11 rounded-xl border border-slate-200 bg-white text-title hover:border-brand hover:bg-brand hover:text-white hover:-translate-y-0.5 transition-all duration-200"
                   >
                     <BehanceIcon />
                   </a>

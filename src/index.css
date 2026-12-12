@@ -4,13 +4,13 @@
 @theme {
   --font-sans: 'Be Vietnam Pro', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
   --font-display: 'Playfair Display', Georgia, 'Times New Roman', serif;
-  --color-brand: #c84324;
-  --color-brand-dark: #a63318;
-  --color-brand-soft: #fdf1ed;
-  --color-warm: #e09626;
-  --color-warm-soft: #fef7e6;
-  --color-canvas: #fdfbf7;
-  --color-sand: #f6efe6;
+  --color-sky: #83d7ea;
+  --color-sky-soft: #e6f6fb;
+  --color-brand: #4688bd;
+  --color-brand-dark: #304b8e;
+  --color-brand-soft: #eef9fc;
+  --color-title: #304b8e;
+  --color-canvas: #ffffff;
 }
 
 @layer base {
@@ -22,13 +22,13 @@
   }
 
   body {
-    background-color: #fdfbf7;
-    color: #1c1917;
+    background-color: #ffffff;
+    color: #1e293b;
     line-height: 1.65;
   }
 
   :where(a, button, input, textarea, [tabindex]):focus-visible {
-    outline: 2px solid #c84324;
+    outline: 2px solid #4688bd;
     outline-offset: 2px;
   }
 }

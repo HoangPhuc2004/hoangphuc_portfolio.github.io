@@ -38,19 +38,19 @@ const SKILL_ICONS = {
 
 const SKILL_STYLES = {
   expertise: {
-    iconBg: 'bg-brand-soft text-brand',
+    iconBg: 'bg-brand text-white',
     badge:
-      'bg-brand-soft/80 text-stone-800 border-brand/15 hover:bg-brand hover:text-white hover:border-brand',
+      'bg-brand-soft text-title border-sky/50 hover:bg-brand hover:text-white hover:border-brand',
   },
   digital: {
-    iconBg: 'bg-warm-soft text-warm',
+    iconBg: 'bg-sky/35 text-title',
     badge:
-      'bg-warm-soft/90 text-stone-800 border-warm/25 hover:bg-warm hover:text-stone-950 hover:border-warm',
+      'bg-sky-soft text-title border-sky/60 hover:bg-brand hover:text-white hover:border-brand',
   },
   soft: {
-    iconBg: 'bg-stone-100 text-stone-700',
+    iconBg: 'bg-title text-white',
     badge:
-      'bg-sand/80 text-stone-800 border-stone-200 hover:bg-stone-900 hover:text-white hover:border-stone-900',
+      'bg-white text-slate-700 border-slate-200 hover:bg-title hover:text-white hover:border-title',
   },
 } as const;
 
@@ -188,7 +188,7 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-canvas text-stone-900 selection:bg-brand-soft selection:text-brand-dark">
+    <div className="min-h-screen bg-white text-slate-800 selection:bg-sky/30 selection:text-title">
       <a
         href="#about"
         className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60] focus:px-4 focus:py-2 focus:rounded-lg focus:bg-brand focus:text-white focus:text-sm focus:font-medium"
@@ -207,24 +207,24 @@ export default function App() {
         {/* 1. ABOUT ME (#about) */}
         <section
           id="about"
-          className="scroll-mt-20 relative overflow-hidden py-16 sm:py-24 lg:py-28"
+          className="scroll-mt-20 relative overflow-hidden bg-white py-16 sm:py-24 lg:py-28"
         >
-          {/* Subtle Editorial Ambient Accents */}
+          {/* Subtle Ambient Blue Accents */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute -top-24 right-0 w-[420px] h-[420px] rounded-full bg-warm/12 blur-3xl -z-10"
+            className="pointer-events-none absolute -top-24 right-0 w-[420px] h-[420px] rounded-full bg-sky/20 blur-3xl -z-10"
           />
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute bottom-0 -left-24 w-[340px] h-[340px] rounded-full bg-brand/8 blur-3xl -z-10"
+            className="pointer-events-none absolute bottom-0 -left-24 w-[340px] h-[340px] rounded-full bg-brand/10 blur-3xl -z-10"
           />
 
-          <div className="max-w-5xl mx-auto px-5 sm:px-8">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6">
             <Reveal>
               <div className="grid grid-cols-1 md:grid-cols-12 gap-10 lg:gap-14 items-center">
                 {/* Text Column */}
                 <div className="md:col-span-7 order-2 md:order-1 space-y-6">
-                  <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-warm-soft border border-warm/30 text-stone-800 text-xs font-medium">
+                  <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-sky-soft border border-sky/60 text-title text-xs font-medium">
                     <span className="w-2 h-2 rounded-full bg-brand animate-pulse" />
                     {PROFILE.availability}
                   </div>
@@ -233,7 +233,7 @@ export default function App() {
                     <p className="text-xs font-semibold uppercase tracking-[0.2em] text-brand">
                       01 / Giới thiệu
                     </p>
-                    <h1 className="font-display text-4xl sm:text-6xl font-bold tracking-tight text-stone-900 leading-[1.1]">
+                    <h1 className="font-display text-4xl sm:text-6xl font-bold tracking-tight text-title leading-[1.1]">
                       {PROFILE.fullName}
                     </h1>
                     <p className="text-lg sm:text-xl font-semibold text-brand">
@@ -241,7 +241,7 @@ export default function App() {
                     </p>
                   </div>
 
-                  <p className="text-base text-stone-600 leading-relaxed max-w-xl">
+                  <p className="text-base text-slate-600 leading-relaxed max-w-2xl">
                     {PROFILE.bio}
                   </p>
 
@@ -252,16 +252,16 @@ export default function App() {
                         key={stat.label}
                         className={`rounded-2xl border p-3.5 sm:p-4 transition-transform duration-200 hover:-translate-y-0.5 ${
                           idx === 0
-                            ? 'bg-brand-soft/80 border-brand/15'
+                            ? 'bg-brand-soft border-sky/50'
                             : idx === 1
-                              ? 'bg-warm-soft/90 border-warm/25'
-                              : 'bg-white border-stone-200/90'
+                              ? 'bg-sky-soft border-sky/70'
+                              : 'bg-white border-slate-200/90'
                         }`}
                       >
-                        <p className="font-display text-2xl sm:text-3xl font-bold text-stone-900 tracking-tight">
+                        <p className="font-display text-2xl sm:text-3xl font-bold text-title tracking-tight">
                           {stat.value}
                         </p>
-                        <p className="text-xs font-medium text-stone-600 mt-1">{stat.label}</p>
+                        <p className="text-xs font-medium text-slate-600 mt-1">{stat.label}</p>
                       </div>
                     ))}
                   </div>
@@ -278,7 +278,7 @@ export default function App() {
                     <button
                       type="button"
                       onClick={() => scrollToSection('contact')}
-                      className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl border border-stone-300 bg-white text-stone-800 text-sm font-semibold hover:border-brand hover:text-brand hover:-translate-y-0.5 active:translate-y-0 transition-all duration-200 cursor-pointer"
+                      className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl border border-slate-300 bg-white text-title text-sm font-semibold hover:border-brand hover:text-brand hover:-translate-y-0.5 active:translate-y-0 transition-all duration-200 cursor-pointer"
                     >
                       Liên hệ tôi
                       <ArrowRight className="w-4 h-4" />
@@ -289,12 +289,12 @@ export default function App() {
                 {/* Profile Photo Column */}
                 <div className="md:col-span-5 order-1 md:order-2 flex justify-center md:justify-end">
                   <div className="relative w-64 sm:w-80 md:w-full max-w-[360px]">
-                    {/* Warm Offset Editorial Frame */}
+                    {/* Blue Offset Editorial Frame */}
                     <div
                       aria-hidden="true"
-                      className="absolute -inset-3 rounded-[2.25rem] bg-gradient-to-tr from-brand/20 via-warm/25 to-sand -z-10 rotate-2"
+                      className="absolute -inset-3 rounded-[2.25rem] bg-gradient-to-tr from-brand/25 via-sky/40 to-sky/15 -z-10 rotate-2"
                     />
-                    <div className="aspect-[4/5] overflow-hidden rounded-[2rem] border-2 border-white bg-white shadow-xl shadow-stone-900/10">
+                    <div className="aspect-[4/5] overflow-hidden rounded-[2rem] border-2 border-white bg-white shadow-xl shadow-title/10">
                       <img
                         src={PROFILE.avatar}
                         alt={`Ảnh đại diện của ${PROFILE.fullName}`}
@@ -302,11 +302,11 @@ export default function App() {
                       />
                     </div>
                     {/* Editorial Floating Tag */}
-                    <div className="absolute -bottom-4 -left-4 sm:-left-6 rounded-2xl bg-white/95 backdrop-blur-sm border border-stone-200/90 px-4 py-3 shadow-lg">
+                    <div className="absolute -bottom-4 -left-4 sm:-left-6 rounded-2xl bg-white/95 backdrop-blur-sm border border-sky/50 px-4 py-3 shadow-lg shadow-title/10">
                       <p className="text-[11px] font-semibold uppercase tracking-wider text-brand">
                         Brand Storytelling
                       </p>
-                      <p className="text-xs font-medium text-stone-700 mt-0.5">
+                      <p className="text-xs font-medium text-title mt-0.5">
                         Chiến lược & Cảm xúc thương hiệu
                       </p>
                     </div>
@@ -320,18 +320,18 @@ export default function App() {
         {/* 2. EDUCATION (#education) */}
         <section
           id="education"
-          className="scroll-mt-20 py-20 sm:py-28 border-t border-stone-200/80 bg-sand/45"
+          className="scroll-mt-20 py-20 sm:py-28 border-t border-slate-200/80 bg-white"
         >
-          <div className="max-w-5xl mx-auto px-5 sm:px-8">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6">
             <Reveal>
               <div className="max-w-2xl mb-12">
                 <p className="text-xs font-semibold uppercase tracking-[0.18em] text-brand mb-2.5">
                   02 / Học vấn
                 </p>
-                <h2 className="font-display text-3xl sm:text-5xl font-bold tracking-tight text-stone-900 leading-tight">
+                <h2 className="font-display text-3xl sm:text-5xl font-bold tracking-tight text-title leading-tight">
                   Hành trình học thuật & Chứng chỉ
                 </h2>
-                <p className="mt-3 text-stone-600">
+                <p className="mt-3 text-slate-600">
                   Nền tảng bài bản về Báo chí, Truyền thông, Marketing và Quan hệ Công chúng kết hợp
                   các chứng chỉ thực chiến quốc tế.
                 </p>
@@ -339,7 +339,7 @@ export default function App() {
             </Reveal>
 
             {/* Vertical Education Timeline */}
-            <div className="relative pl-7 sm:pl-9 space-y-8 before:content-[''] before:absolute before:left-[11px] sm:before:left-[15px] before:top-2 before:bottom-2 before:w-px before:bg-stone-300/90">
+            <div className="relative pl-7 sm:pl-9 space-y-8 before:content-[''] before:absolute before:left-[11px] sm:before:left-[15px] before:top-2 before:bottom-2 before:w-px before:bg-sky/70">
               {EDUCATION_ITEMS.map((item, index) => (
                 <Reveal key={item.id} delay={index * 90}>
                   <article className="relative group">
@@ -351,23 +351,23 @@ export default function App() {
                       <GraduationCap className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
                     </span>
 
-                    <div className="rounded-3xl border border-stone-200/90 bg-white p-6 sm:p-7 shadow-xs transition-all duration-250 hover:border-brand/35 hover:shadow-md hover:-translate-y-0.5">
+                    <div className="rounded-3xl border border-slate-200/90 bg-white p-6 sm:p-7 shadow-xs transition-all duration-250 hover:border-brand/50 hover:shadow-md hover:-translate-y-0.5">
                       <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
-                        <span className="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-brand-soft text-brand">
+                        <span className="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-sky-soft text-title">
                           {item.period}
                         </span>
                         {item.badge && (
-                          <span className="text-xs font-semibold text-stone-700 bg-warm-soft border border-warm/25 px-2.5 py-1 rounded-full">
+                          <span className="text-xs font-semibold text-brand bg-brand-soft border border-sky/50 px-2.5 py-1 rounded-full">
                             {item.badge}
                           </span>
                         )}
                       </div>
 
-                      <h3 className="text-lg sm:text-xl font-bold text-stone-900">
+                      <h3 className="text-lg sm:text-xl font-bold text-title">
                         {item.school}
                       </h3>
                       <p className="text-sm font-semibold text-brand mt-1">{item.major}</p>
-                      <p className="text-sm text-stone-600 leading-relaxed mt-3">
+                      <p className="text-sm text-slate-600 leading-relaxed mt-3">
                         {item.description}
                       </p>
                     </div>
@@ -377,17 +377,17 @@ export default function App() {
             </div>
 
             {/* Certifications Sub-group */}
-            <div className="mt-16 pt-12 border-t border-stone-200/90">
+            <div className="mt-16 pt-12 border-t border-slate-200/90">
               <Reveal>
                 <div className="flex items-center gap-3 mb-7">
-                  <span className="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-warm-soft text-warm border border-warm/25">
+                  <span className="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-sky-soft text-title border border-sky/50">
                     <Award className="w-5 h-5" />
                   </span>
                   <div>
-                    <h3 className="font-display text-2xl sm:text-3xl font-bold text-stone-900">
+                    <h3 className="font-display text-2xl sm:text-3xl font-bold text-title">
                       Chứng chỉ
                     </h3>
-                    <p className="text-xs text-stone-500">
+                    <p className="text-xs text-slate-500">
                       Chứng nhận chuyên môn về Digital Marketing & Nội dung
                     </p>
                   </div>
@@ -397,19 +397,19 @@ export default function App() {
               <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
                 {CERTIFICATIONS.map((cert, index) => (
                   <Reveal key={cert.id} delay={index * 80} className="h-full">
-                    <div className="h-full flex flex-col rounded-2xl border border-stone-200/90 bg-white p-6 shadow-xs transition-all duration-250 hover:border-warm hover:shadow-md hover:-translate-y-0.5">
+                    <div className="h-full flex flex-col rounded-2xl border border-slate-200/90 bg-white p-6 shadow-xs transition-all duration-250 hover:border-sky hover:shadow-md hover:-translate-y-0.5">
                       <div className="flex items-center justify-between gap-2 mb-3">
                         <span className="text-xs font-semibold uppercase tracking-wider text-brand">
                           {cert.issuer}
                         </span>
-                        <span className="text-xs font-medium text-stone-500 bg-sand px-2.5 py-0.5 rounded-full">
+                        <span className="text-xs font-medium text-title bg-brand-soft px-2.5 py-0.5 rounded-full">
                           {cert.year}
                         </span>
                       </div>
-                      <h4 className="text-base font-bold text-stone-900 leading-snug">
+                      <h4 className="text-base font-bold text-title leading-snug">
                         {cert.name}
                       </h4>
-                      <p className="text-xs text-stone-600 leading-relaxed mt-2.5 flex-1">
+                      <p className="text-xs text-slate-600 leading-relaxed mt-2.5 flex-1">
                         {cert.description}
                       </p>
                     </div>
@@ -423,18 +423,18 @@ export default function App() {
         {/* 3. SKILLS (#skills) */}
         <section
           id="skills"
-          className="scroll-mt-20 py-20 sm:py-28 border-t border-stone-200/80"
+          className="scroll-mt-20 py-20 sm:py-28 border-t border-slate-200/80 bg-white"
         >
-          <div className="max-w-5xl mx-auto px-5 sm:px-8">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6">
             <Reveal>
               <div className="max-w-2xl mb-12">
                 <p className="text-xs font-semibold uppercase tracking-[0.18em] text-brand mb-2.5">
                   03 / Kỹ năng
                 </p>
-                <h2 className="font-display text-3xl sm:text-5xl font-bold tracking-tight text-stone-900 leading-tight">
+                <h2 className="font-display text-3xl sm:text-5xl font-bold tracking-tight text-title leading-tight">
                   Năng lực & Công cụ sáng tạo
                 </h2>
-                <p className="mt-3 text-stone-600">
+                <p className="mt-3 text-slate-600">
                   Sự giao thoa giữa tư duy chiến lược thương hiệu, nền tảng công cụ số và kỹ năng kể
                   chuyện giàu cảm xúc.
                 </p>
@@ -448,7 +448,7 @@ export default function App() {
 
                 return (
                   <Reveal key={group.id} delay={groupIndex * 90} className="h-full">
-                    <div className="h-full rounded-3xl border border-stone-200/90 bg-white p-6 sm:p-7 shadow-xs transition-all duration-250 hover:border-brand/35 hover:shadow-md">
+                    <div className="h-full rounded-3xl border border-slate-200/90 bg-white p-6 sm:p-7 shadow-xs transition-all duration-250 hover:border-brand/50 hover:shadow-md">
                       <div className="flex items-center gap-3.5 mb-5">
                         <span
                           className={`inline-flex items-center justify-center w-11 h-11 rounded-2xl shrink-0 ${style.iconBg}`}
@@ -456,8 +456,8 @@ export default function App() {
                           <Icon className="w-5 h-5" />
                         </span>
                         <div>
-                          <h3 className="text-lg font-bold text-stone-900">{group.title}</h3>
-                          <p className="text-xs text-stone-500 mt-0.5">{group.subtitle}</p>
+                          <h3 className="text-lg font-bold text-title">{group.title}</h3>
+                          <p className="text-xs text-slate-500 mt-0.5">{group.subtitle}</p>
                         </div>
                       </div>
 
@@ -482,19 +482,19 @@ export default function App() {
         {/* 4. PROJECTS / CAMPAIGNS (#projects) */}
         <section
           id="projects"
-          className="scroll-mt-20 py-20 sm:py-28 border-t border-stone-200/80 bg-sand/45"
+          className="scroll-mt-20 py-20 sm:py-28 border-t border-slate-200/80 bg-white"
         >
-          <div className="max-w-5xl mx-auto px-5 sm:px-8">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6">
             <Reveal>
               <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
                 <div className="max-w-2xl">
                   <p className="text-xs font-semibold uppercase tracking-[0.18em] text-brand mb-2.5">
                     04 / Dự án & Chiến dịch
                   </p>
-                  <h2 className="font-display text-3xl sm:text-5xl font-bold tracking-tight text-stone-900 leading-tight">
+                  <h2 className="font-display text-3xl sm:text-5xl font-bold tracking-tight text-title leading-tight">
                     Chiến dịch & Case Study tiêu biểu
                   </h2>
-                  <p className="mt-3 text-stone-600">
+                  <p className="mt-3 text-slate-600">
                     Các chiến dịch truyền thông tích hợp đã thực hiện cùng thương hiệu, tập trung
                     vào độ phủ, mức độ gắn kết và hiệu quả tăng trưởng thực tế.
                   </p>
@@ -518,7 +518,7 @@ export default function App() {
                       className={`px-4 py-2 rounded-full text-sm font-semibold transition-all duration-200 cursor-pointer ${
                         isActive
                           ? 'bg-brand text-white shadow-sm shadow-brand/25'
-                          : 'bg-white text-stone-700 border border-stone-200 hover:border-brand/40 hover:text-brand'
+                          : 'bg-white text-slate-700 border border-slate-200 hover:border-brand/50 hover:text-title'
                       }`}
                     >
                       {filter}
@@ -531,9 +531,9 @@ export default function App() {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-7">
               {filteredProjects.map((project, index) => (
                 <Reveal key={project.id} delay={index * 90} className="h-full">
-                  <article className="group h-full flex flex-col rounded-3xl border border-stone-200/90 bg-white overflow-hidden shadow-xs transition-all duration-300 hover:border-brand/40 hover:shadow-xl hover:shadow-stone-900/8 hover:-translate-y-1">
+                  <article className="group h-full flex flex-col rounded-3xl border border-slate-200/90 bg-white overflow-hidden shadow-xs transition-all duration-300 hover:border-brand/50 hover:shadow-xl hover:shadow-title/8 hover:-translate-y-1">
                     {/* Campaign Visual */}
-                    <div className="relative aspect-[16/10] w-full overflow-hidden border-b border-stone-100">
+                    <div className="relative aspect-[16/10] w-full overflow-hidden border-b border-slate-100">
                       <div className="w-full h-full transition-transform duration-500 group-hover:scale-105">
                         <CampaignVisual visualKey={project.visualKey} client={project.client} />
                       </div>
@@ -544,8 +544,8 @@ export default function App() {
                             key={tag}
                             className={`px-3 py-1 rounded-full text-xs font-semibold backdrop-blur-sm shadow-xs ${
                               tagIdx === 0
-                                ? 'bg-brand text-white'
-                                : 'bg-white/90 text-stone-800'
+                                ? 'bg-title text-white'
+                                : 'bg-white/95 text-title'
                             }`}
                           >
                             {tag}
@@ -556,24 +556,24 @@ export default function App() {
 
                     {/* Card Body */}
                     <div className="flex-1 flex flex-col p-6 sm:p-7">
-                      <p className="text-xs font-semibold uppercase tracking-wider text-warm">
+                      <p className="text-xs font-semibold uppercase tracking-wider text-brand">
                         Khách hàng: {project.client}
                       </p>
-                      <h3 className="font-display text-xl sm:text-2xl font-bold text-stone-900 mt-1.5 leading-snug group-hover:text-brand transition-colors">
+                      <h3 className="font-display text-xl sm:text-2xl font-bold text-title mt-1.5 leading-snug group-hover:text-brand transition-colors">
                         {project.name}
                       </h3>
-                      <p className="text-sm text-stone-600 leading-relaxed mt-2.5 flex-1">
+                      <p className="text-sm text-slate-600 leading-relaxed mt-2.5 flex-1">
                         {project.shortDescription}
                       </p>
 
                       {/* Key Result Metrics */}
-                      <div className="grid grid-cols-3 gap-2.5 mt-5 p-3.5 rounded-2xl bg-canvas border border-stone-200/80">
+                      <div className="grid grid-cols-3 gap-2.5 mt-5 p-3.5 rounded-2xl bg-brand-soft border border-sky/45">
                         {project.metrics.map((metric) => (
                           <div key={metric.label} className="text-center">
-                            <p className="text-base sm:text-lg font-bold text-brand tracking-tight">
+                            <p className="text-base sm:text-lg font-bold text-title tracking-tight">
                               {metric.value}
                             </p>
-                            <p className="text-[11px] font-medium text-stone-500 mt-0.5">
+                            <p className="text-[11px] font-medium text-slate-600 mt-0.5">
                               {metric.label}
                             </p>
                           </div>
@@ -581,7 +581,7 @@ export default function App() {
                       </div>
 
                       {/* Action Buttons */}
-                      <div className="flex items-center gap-2.5 pt-5 mt-5 border-t border-stone-100">
+                      <div className="flex items-center gap-2.5 pt-5 mt-5 border-t border-slate-100">
                         <button
                           type="button"
                           onClick={() => setSelectedProject(project)}
@@ -594,7 +594,7 @@ export default function App() {
                           href={project.caseStudyUrl}
                           target="_blank"
                           rel="noreferrer"
-                          className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl border border-stone-200 bg-white text-stone-800 text-xs sm:text-sm font-semibold hover:border-brand/40 hover:text-brand transition-colors"
+                          className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl border border-slate-200 bg-white text-title text-xs sm:text-sm font-semibold hover:border-brand/50 hover:text-brand transition-colors"
                         >
                           Xem case study
                           <ArrowUpRight className="w-4 h-4" />
@@ -613,15 +613,15 @@ export default function App() {
       </main>
 
       {/* FOOTER */}
-      <footer className="border-t border-stone-200/90 bg-white">
-        <div className="max-w-5xl mx-auto px-5 sm:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4">
-          <p className="text-sm text-stone-500 text-center sm:text-left">
+      <footer className="border-t border-slate-200/90 bg-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <p className="text-sm text-slate-500 text-center sm:text-left">
             © {new Date().getFullYear()} {PROFILE.brandName}. Bảo lưu mọi quyền.
           </p>
           <button
             type="button"
             onClick={scrollToTop}
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-xl border border-stone-200 bg-canvas text-sm font-medium text-stone-700 hover:border-brand/40 hover:bg-brand-soft hover:text-brand transition-colors cursor-pointer"
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-xl border border-slate-200 bg-white text-sm font-medium text-title hover:border-brand/50 hover:bg-brand-soft hover:text-brand transition-colors cursor-pointer"
           >
             <ArrowUp className="w-4 h-4" />
             Lên đầu trang
@@ -643,7 +643,7 @@ export default function App() {
         <div
           role="status"
           aria-live="polite"
-          className="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-5 py-3 rounded-xl bg-stone-900 text-white text-sm font-medium shadow-lg"
+          className="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-5 py-3 rounded-xl bg-title text-white text-sm font-medium shadow-lg"
         >
           Đã tải xuống tệp CV mẫu thành công.
         </div>
