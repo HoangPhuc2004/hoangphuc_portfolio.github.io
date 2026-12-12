@@ -75,15 +75,11 @@ export const CONTACT_CONFIG = {
 };
 
 export const PROFILE = {
-  brandName: '[Tên của bạn]',
-  fullName: 'Nguyễn Minh Quân',
-  role: 'Communications & Marketing Specialist',
-  availability: 'Sẵn sàng đồng hành cùng thương hiệu của bạn',
+  brandName: 'Hoàng Phúc',
+  fullName: 'Phạm Hoàng Phúc',
   location: 'TP. Hồ Chí Minh, Việt Nam',
-  bio: 'Tôi tin rằng mỗi thương hiệu đều sở hữu một câu chuyện đủ sức chạm tới trái tim khán giả. Với tư duy chiến lược kết hợp cảm quan sáng tạo, tôi xây dựng các chiến dịch truyền thông tích hợp giúp thương hiệu định hình bản sắc rõ nét, khơi gợi cảm xúc và tạo ra tăng trưởng bền vững.',
+  bio: 'Xin chào, mình là Hoàng Phúc, cử nhân Thương mại điện tử với niềm đam mê dành cho truyền thông và Marketing. Mình tin rằng mỗi hành trình đều bắt đầu từ một niềm đam mê, và của mình bắt đầu từ việc tò mò xem điều gì khiến một thương hiệu được nhớ đến, một nội dung được lan tỏa, một khách hàng quyết định nhấn "mua". Nền tảng về thương mại điện tử giúp mình nhìn Marketing bằng cả góc độ sáng tạo lẫn dữ liệu: hiểu hành vi người dùng, tối ưu chuyển đổi và đo lường hiệu quả. Hiện mình đang tìm kiếm cơ hội để học hỏi, đóng góp và phát triển trong lĩnh vực truyền thông - Marketing.',
   avatar: `${import.meta.env.BASE_URL}images/avatar.png`,
-  // Optional: Place your PDF at public/cv.pdf and set `${import.meta.env.BASE_URL}cv.pdf`
-  cvUrl: '',
   email: 'minhquan.comms@example.com',
   phone: '+84 912 345 678',
   socials: {
@@ -94,9 +90,15 @@ export const PROFILE = {
     behance: 'https://behance.net',
   },
   stats: [
-    { value: '5+', label: 'Năm kinh nghiệm' },
-    { value: '30+', label: 'Chiến dịch' },
-    { value: '2M+', label: 'Lượt tiếp cận' },
+    {
+      value: '2 năm',
+      label:
+        'kinh nghiệm ở vị trí trưởng ban Marketing tại SEE CLUB (thuộc đại học Kinh tế - Đại học Đà Nẵng)',
+    },
+    {
+      value: '5 chiến dịch',
+      label: 'với các chỉ số về tương tác, tiếp cận ấn tượng',
+    },
   ],
 };
 

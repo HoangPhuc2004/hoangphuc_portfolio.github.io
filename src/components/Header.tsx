@@ -77,13 +77,9 @@ export default function Header({
           <button
             type="button"
             onClick={handleLogoClick}
-            className="group inline-flex items-center gap-2.5 text-left rounded-lg py-1 pr-2 text-title hover:text-brand transition-colors cursor-pointer"
+            className="inline-flex items-center text-left rounded-lg py-1 pr-2 text-title hover:text-brand transition-colors cursor-pointer"
             aria-label="Về đầu trang"
           >
-            <span
-              aria-hidden="true"
-              className="w-2.5 h-2.5 rounded-full bg-brand ring-4 ring-sky/40 transition-transform duration-300 group-hover:scale-125"
-            />
             <span className="font-bold text-base sm:text-lg tracking-tight">
               {PROFILE.brandName}
             </span>

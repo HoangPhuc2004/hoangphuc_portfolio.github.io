@@ -5,7 +5,6 @@ import {
   ArrowUpRight,
   Award,
   BarChart3,
-  Download,
   Eye,
   GraduationCap,
   Megaphone,
@@ -60,7 +59,6 @@ export default function App() {
   const [showBackToTop, setShowBackToTop] = useState(false);
   const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
   const [activeFilter, setActiveFilter] = useState<CampaignFilter>('Tất cả');
-  const [cvToast, setCvToast] = useState(false);
 
   const filteredProjects = useMemo(() => {
     if (activeFilter === 'Tất cả') return PROJECTS;
@@ -133,60 +131,6 @@ export default function App() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }, []);
 
-  const handleDownloadCV = () => {
-    if (PROFILE.cvUrl) {
-      const link = document.createElement('a');
-      link.href = PROFILE.cvUrl;
-      link.download = 'CV.pdf';
-      link.target = '_blank';
-      link.rel = 'noreferrer';
-      document.body.appendChild(link);
-      link.click();
-      link.remove();
-
-      setCvToast(true);
-      window.setTimeout(() => setCvToast(false), 3200);
-      return;
-    }
-
-    const cvContent = [
-      `HỒ SƠ NĂNG LỰC (CV) — ${PROFILE.fullName}`,
-      `Vị trí: ${PROFILE.role}`,
-      `Địa điểm: ${PROFILE.location}`,
-      `Email: ${PROFILE.email}`,
-      `Điện thoại: ${PROFILE.phone}`,
-      '',
-      'GIỚI THIỆU',
-      PROFILE.bio,
-      '',
-      'HỌC VẤN',
-      ...EDUCATION_ITEMS.map(
-        (item) => `- ${item.period} | ${item.school} — ${item.major}\n  ${item.description}`,
-      ),
-      '',
-      'CHỨNG CHỈ',
-      ...CERTIFICATIONS.map((cert) => `- ${cert.name} (${cert.issuer}, ${cert.year})`),
-      '',
-      'KỸ NĂNG CHÍNH',
-      ...SKILL_GROUPS.map(
-        (group) => `- ${group.title}: ${group.items.map((skill) => skill.name).join(', ')}`,
-      ),
-    ].join('\n');
-
-    const blob = new Blob([cvContent], { type: 'text/plain;charset=utf-8' });
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement('a');
-    link.href = url;
-    link.download = 'CV-Communications-Marketing.txt';
-    document.body.appendChild(link);
-    link.click();
-    link.remove();
-    URL.revokeObjectURL(url);
-
-    setCvToast(true);
-    window.setTimeout(() => setCvToast(false), 3200);
-  };
-
   return (
     <div className="min-h-screen bg-white text-slate-800 selection:bg-sky/30 selection:text-title">
       <a
@@ -224,11 +168,6 @@ export default function App() {
               <div className="grid grid-cols-1 md:grid-cols-12 gap-10 lg:gap-14 items-center">
                 {/* Text Column */}
                 <div className="md:col-span-7 order-2 md:order-1 space-y-6">
-                  <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-sky-soft border border-sky/60 text-title text-xs font-medium">
-                    <span className="w-2 h-2 rounded-full bg-brand animate-pulse" />
-                    {PROFILE.availability}
-                  </div>
-
                   <div className="space-y-3">
                     <p className="text-xs font-semibold uppercase tracking-[0.2em] text-brand">
                       01 / Giới thiệu
@@ -236,32 +175,29 @@ export default function App() {
                     <h1 className="font-display text-4xl sm:text-6xl font-bold tracking-tight text-title leading-[1.1]">
                       {PROFILE.fullName}
                     </h1>
-                    <p className="text-lg sm:text-xl font-semibold text-brand">
-                      {PROFILE.role}
-                    </p>
                   </div>
 
                   <p className="text-base text-slate-600 leading-relaxed max-w-2xl">
                     {PROFILE.bio}
                   </p>
 
-                  {/* 3 Highlight Stats */}
-                  <div className="grid grid-cols-3 gap-3 sm:gap-4 pt-1 max-w-lg">
+                  {/* 2 Highlight Stats */}
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 sm:gap-4 pt-1 max-w-2xl">
                     {PROFILE.stats.map((stat, idx) => (
                       <div
                         key={stat.label}
-                        className={`rounded-2xl border p-3.5 sm:p-4 transition-transform duration-200 hover:-translate-y-0.5 ${
+                        className={`rounded-2xl border p-4 sm:p-5 transition-transform duration-200 hover:-translate-y-0.5 ${
                           idx === 0
                             ? 'bg-brand-soft border-sky/50'
-                            : idx === 1
-                              ? 'bg-sky-soft border-sky/70'
-                              : 'bg-white border-slate-200/90'
+                            : 'bg-sky-soft border-sky/70'
                         }`}
                       >
-                        <p className="font-display text-2xl sm:text-3xl font-bold text-title tracking-tight">
+                        <p className="font-display text-xl sm:text-2xl font-bold text-title tracking-tight">
                           {stat.value}
                         </p>
-                        <p className="text-xs font-medium text-slate-600 mt-1">{stat.label}</p>
+                        <p className="text-xs sm:text-sm font-medium text-slate-600 leading-relaxed mt-1.5">
+                          {stat.label}
+                        </p>
                       </div>
                     ))}
                   </div>
@@ -269,16 +205,8 @@ export default function App() {
                   <div className="flex flex-wrap items-center gap-3.5 pt-2">
                     <button
                       type="button"
-                      onClick={handleDownloadCV}
-                      className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-brand text-white text-sm font-semibold shadow-sm shadow-brand/20 hover:bg-brand-dark hover:-translate-y-0.5 active:translate-y-0 transition-all duration-200 cursor-pointer"
-                    >
-                      <Download className="w-4 h-4" />
-                      Tải CV
-                    </button>
-                    <button
-                      type="button"
                       onClick={() => scrollToSection('contact')}
-                      className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl border border-slate-300 bg-white text-title text-sm font-semibold hover:border-brand hover:text-brand hover:-translate-y-0.5 active:translate-y-0 transition-all duration-200 cursor-pointer"
+                      className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-brand text-white text-sm font-semibold shadow-sm shadow-brand/20 hover:bg-brand-dark hover:-translate-y-0.5 active:translate-y-0 transition-all duration-200 cursor-pointer"
                     >
                       Liên hệ tôi
                       <ArrowRight className="w-4 h-4" />
@@ -637,17 +565,6 @@ export default function App() {
         project={selectedProject}
         onClose={() => setSelectedProject(null)}
       />
-
-      {/* CV Download Toast */}
-      {cvToast && (
-        <div
-          role="status"
-          aria-live="polite"
-          className="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-5 py-3 rounded-xl bg-title text-white text-sm font-medium shadow-lg"
-        >
-          Đã tải xuống tệp CV mẫu thành công.
-        </div>
-      )}
     </div>
   );
 }
