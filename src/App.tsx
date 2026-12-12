@@ -243,14 +243,14 @@ export default function App() {
         >
           <div className="max-w-7xl mx-auto px-4 sm:px-6">
             <Reveal>
-              <div className="max-w-2xl mb-12">
+              <div className="mb-12">
                 <p className="text-xs font-semibold uppercase tracking-[0.18em] text-brand mb-2.5">
                   02 / Học vấn
                 </p>
-                <h2 className="font-display text-3xl sm:text-5xl font-bold tracking-tight text-title leading-tight">
+                <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-title leading-tight">
                   Hành trình học thuật & Chứng chỉ
                 </h2>
-                <p className="mt-3 text-slate-600">
+                <p className="mt-3 max-w-2xl text-slate-600">
                   Nền tảng bài bản về Báo chí, Truyền thông, Marketing và Quan hệ Công chúng kết hợp
                   các chứng chỉ thực chiến quốc tế.
                 </p>
