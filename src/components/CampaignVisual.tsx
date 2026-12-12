@@ -60,7 +60,7 @@ export default function CampaignVisual({
           <g transform="translate(410, 126) rotate(4)">
             <rect width="168" height="122" rx="18" fill="#FFFFFF" fillOpacity="0.97" />
             <rect x="18" y="20" width="56" height="8" rx="4" fill="#83D7EA" />
-            <text x="18" y="64" fill="#304B8E" fontSize="30" fontWeight="700" fontFamily="sans-serif">
+            <text x="18" y="64" fill="#304B8E" fontSize="30" fontWeight="700" fontFamily="Montserrat, sans-serif">
               2.4M+
             </text>
             <rect x="18" y="80" width="112" height="7" rx="3.5" fill="#CBD5E1" />
@@ -201,7 +201,7 @@ export default function CampaignVisual({
         <g transform="translate(326, 62)">
           <rect width="236" height="276" rx="18" fill="#FFFFFF" stroke="#CBE9F4" strokeWidth="2" />
           <rect x="24" y="26" width="84" height="18" rx="9" fill="#E6F6FB" />
-          <text x="24" y="108" fill="#304B8E" fontSize="56" fontWeight="700" fontFamily="Georgia, serif">
+          <text x="24" y="108" fill="#304B8E" fontSize="56" fontWeight="700" fontFamily="Montserrat, sans-serif">
             Aa
           </text>
           <rect x="24" y="132" width="188" height="8" rx="4" fill="#304B8E" fillOpacity="0.85" />
