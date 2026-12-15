@@ -366,14 +366,14 @@ export default function App() {
               </div>
             </Reveal>
 
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div className="grid grid-cols-1 gap-6">
               {SKILL_GROUPS.map((group, groupIndex) => {
                 const Icon = SKILL_ICONS[group.id];
                 const style = SKILL_STYLES[group.id];
 
                 return (
-                  <Reveal key={group.id} delay={groupIndex * 90} className="h-full">
-                    <div className="h-full rounded-3xl border border-slate-200/90 bg-white p-6 sm:p-7 shadow-xs transition-all duration-250 hover:border-brand/50 hover:shadow-md">
+                  <Reveal key={group.id} delay={groupIndex * 90}>
+                    <div className="rounded-3xl border border-slate-200/90 bg-white p-6 sm:p-7 shadow-xs transition-all duration-250 hover:border-brand/50 hover:shadow-md">
                       <div className="flex items-center gap-3.5 mb-5">
                         <span
                           className={`inline-flex items-center justify-center w-11 h-11 rounded-2xl shrink-0 ${style.iconBg}`}
