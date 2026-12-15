@@ -128,14 +128,14 @@ export const CERTIFICATIONS: CertificationItem[] = [
     id: 'cert-2',
     name: 'Google Digital Marketing & E-commerce',
     issuer: 'Google',
-    year: '2023',
+    year: '2026',
     description: 'Chiến lược tiếp thị số đa kênh, tối ưu SEO/SEM và phân tích dữ liệu chuyển đổi.',
   },
   {
     id: 'cert-3',
     name: 'HubSpot Content Marketing Certification',
     issuer: 'HubSpot Academy',
-    year: '2024',
+    year: '2025',
     description:
       'Xây dựng hệ thống nội dung dài hạn, storytelling thương hiệu và tối ưu hành trình khách hàng.',
   },
