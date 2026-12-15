@@ -251,8 +251,8 @@ export default function App() {
                   Hành trình học thuật & Chứng chỉ
                 </h2>
                 <p className="mt-3 text-slate-600">
-                  Nền tảng bài bản về Báo chí, Truyền thông, Marketing và Quan hệ Công chúng kết hợp
-                  các chứng chỉ thực chiến quốc tế.
+                  Nền tảng bài bản về Thương mại điện tử, Marketing và Truyền thông thương hiệu,
+                  kết hợp các chứng chỉ thực chiến quốc tế.
                 </p>
               </div>
             </Reveal>
