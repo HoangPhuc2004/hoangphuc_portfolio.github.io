@@ -61,9 +61,9 @@ export default function App() {
   const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
   const [activeFilter, setActiveFilter] = useState<CampaignFilter>('Tất cả');
   const [openSkillGroups, setOpenSkillGroups] = useState<Record<string, boolean>>({
-    expertise: true,
-    digital: true,
-    soft: true,
+    expertise: false,
+    digital: false,
+    soft: false,
   });
 
   const toggleSkillGroup = useCallback((groupId: string) => {
