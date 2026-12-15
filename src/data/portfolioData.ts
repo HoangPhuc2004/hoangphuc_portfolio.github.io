@@ -158,6 +158,7 @@ export const SKILL_GROUPS: SkillGroup[] = [
       { name: 'Internal Communication' },
       { name: 'Brand Consistency' },
       { name: 'Print Design (Standee, Backdrop, Poster)' },
+      { name: 'Event Photography' },
     ],
   },
   {
@@ -171,6 +172,7 @@ export const SKILL_GROUPS: SkillGroup[] = [
       { name: 'SEO' },
       { name: 'Figma' },
       { name: 'Adobe Photoshop / Illustrator' },
+      { name: 'Photo Editing / Retouching' },
       { name: 'Canva' },
       { name: 'Premiere / CapCut' },
       { name: 'HTML / CSS / JavaScript' },
