@@ -5,6 +5,7 @@ import {
   ArrowUpRight,
   Award,
   BarChart3,
+  ChevronDown,
   Eye,
   GraduationCap,
   Megaphone,
@@ -59,6 +60,18 @@ export default function App() {
   const [showBackToTop, setShowBackToTop] = useState(false);
   const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
   const [activeFilter, setActiveFilter] = useState<CampaignFilter>('Tất cả');
+  const [openSkillGroups, setOpenSkillGroups] = useState<Record<string, boolean>>({
+    expertise: true,
+    digital: true,
+    soft: true,
+  });
+
+  const toggleSkillGroup = useCallback((groupId: string) => {
+    setOpenSkillGroups((prev) => ({
+      ...prev,
+      [groupId]: !prev[groupId],
+    }));
+  }, []);
 
   const filteredProjects = useMemo(() => {
     if (activeFilter === 'Tất cả') return PROJECTS;
@@ -366,35 +379,60 @@ export default function App() {
               </div>
             </Reveal>
 
-            <div className="grid grid-cols-1 gap-6">
+            <div className="grid grid-cols-1 gap-4">
               {SKILL_GROUPS.map((group, groupIndex) => {
                 const Icon = SKILL_ICONS[group.id];
                 const style = SKILL_STYLES[group.id];
+                const isOpen = Boolean(openSkillGroups[group.id]);
 
                 return (
                   <Reveal key={group.id} delay={groupIndex * 90}>
-                    <div className="rounded-3xl border border-slate-200/90 bg-white p-6 sm:p-7 shadow-xs transition-all duration-250 hover:border-brand/50 hover:shadow-md">
-                      <div className="flex items-center gap-3.5 mb-5">
-                        <span
-                          className={`inline-flex items-center justify-center w-11 h-11 rounded-2xl shrink-0 ${style.iconBg}`}
-                        >
-                          <Icon className="w-5 h-5" />
-                        </span>
-                        <div>
-                          <h3 className="text-lg font-bold text-title">{group.title}</h3>
-                          <p className="text-xs text-slate-500 mt-0.5">{group.subtitle}</p>
-                        </div>
-                      </div>
-
-                      <div className="flex flex-wrap gap-2.5 pt-2">
-                        {group.items.map((skill) => (
+                    <div className="rounded-3xl border border-slate-200/90 bg-white shadow-xs transition-all duration-250 hover:border-brand/50 hover:shadow-md overflow-hidden">
+                      <button
+                        type="button"
+                        onClick={() => toggleSkillGroup(group.id)}
+                        aria-expanded={isOpen}
+                        className="w-full flex items-center justify-between gap-4 p-6 sm:p-7 text-left cursor-pointer"
+                      >
+                        <div className="flex items-center gap-3.5 min-w-0">
                           <span
-                            key={skill.name}
-                            className={`inline-flex items-center px-3.5 py-2 rounded-full text-xs sm:text-sm font-medium border transition-all duration-200 ${style.badge}`}
+                            className={`inline-flex items-center justify-center w-11 h-11 rounded-2xl shrink-0 ${style.iconBg}`}
                           >
-                            {skill.name}
+                            <Icon className="w-5 h-5" />
                           </span>
-                        ))}
+                          <div className="min-w-0">
+                            <h3 className="text-lg font-bold text-title">{group.title}</h3>
+                            <p className="text-xs text-slate-500 mt-0.5">{group.subtitle}</p>
+                          </div>
+                        </div>
+
+                        <span
+                          aria-hidden="true"
+                          className={`inline-flex items-center justify-center w-9 h-9 rounded-full shrink-0 bg-slate-100 text-slate-600 transition-transform duration-300 ${
+                            isOpen ? 'rotate-180' : ''
+                          }`}
+                        >
+                          <ChevronDown className="w-4 h-4" />
+                        </span>
+                      </button>
+
+                      <div
+                        className={`grid transition-all duration-300 ease-out ${
+                          isOpen ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'
+                        }`}
+                      >
+                        <div className="overflow-hidden">
+                          <div className="flex flex-wrap gap-2.5 px-6 sm:px-7 pb-6 sm:pb-7 pt-3 border-t border-slate-100">
+                            {group.items.map((skill) => (
+                              <span
+                                key={skill.name}
+                                className={`inline-flex items-center px-3.5 py-2 rounded-full text-xs sm:text-sm font-medium border transition-all duration-200 ${style.badge}`}
+                              >
+                                {skill.name}
+                              </span>
+                            ))}
+                          </div>
+                        </div>
                       </div>
                     </div>
                   </Reveal>
