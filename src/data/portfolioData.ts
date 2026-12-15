@@ -106,30 +106,12 @@ export const PROFILE = {
 export const EDUCATION_ITEMS: EducationItem[] = [
   {
     id: 'edu-1',
-    school: 'Đại học Khoa học Xã hội & Nhân văn — ĐHQG TP.HCM',
-    major: 'Cử nhân Báo chí & Truyền thông (Journalism & Communications)',
-    period: '2016 — 2020',
-    badge: 'GPA 3.72 / 4.0',
+    school: 'Đại học Kinh tế - Đại học Đà Nẵng',
+    major: 'Cử nhân chuyên ngành Thương mại điện tử (E-Commerce)',
+    period: '2022 — 2026',
+    badge: 'GPA: 3.01/4',
     description:
-      'Đào tạo chuyên sâu về kể chuyện đa phương tiện, sản xuất nội dung báo chí, quan hệ công chúng và nghiên cứu hành vi công chúng mục tiêu. Luận văn tốt nghiệp đạt loại Giỏi về chiến lược truyền thông thương hiệu trên mạng xã hội.',
-  },
-  {
-    id: 'edu-2',
-    school: 'Đại học Kinh tế TP.HCM (UEH)',
-    major: 'Quản trị Marketing & Chiến lược Thương hiệu',
-    period: '2020 — 2022',
-    badge: 'Văn bằng 2 — Giỏi',
-    description:
-      'Mở rộng nền tảng kinh doanh về định vị thương hiệu, nghiên cứu thị trường, lập kế hoạch truyền thông tích hợp (IMC) và đo lường hiệu quả đầu tư marketing.',
-  },
-  {
-    id: 'edu-3',
-    school: 'Học viện Truyền thông & Quan hệ Công chúng',
-    major: 'Chuyên sâu Quan hệ Công chúng & Xử lý Khủng hoảng (PR)',
-    period: '2022 — 2023',
-    badge: 'Học viên Xuất sắc',
-    description:
-      'Thực hành hoạch định chiến dịch PR, làm việc cùng báo chí/KOLs, tổ chức họp báo ra mắt và xây dựng kịch bản ứng phó khủng hoảng truyền thông.',
+      'Đào tạo chuyên sâu về marketing thương mại điện tử, xác định và định vị thương hiệu, lập kế hoạch truyền thông, đo lường hiệu quả qua các chỉ số (KPIs), thiết kế ấn phẩm và quản lý in ấn. Rèn luyện kỹ năng viết nội dung (copywriting), nghiên cứu thị trường, làm việc nhóm và quản lý dự án.',
   },
 ];
 
