@@ -360,8 +360,8 @@ export default function App() {
                   Năng lực & Công cụ sáng tạo
                 </h2>
                 <p className="mt-3 text-slate-600">
-                  Sự kết hợp giữa tư duy marketing thương hiệu, nền tảng công cụ số và kỹ năng kể
-                  chuyện giàu cảm xúc.
+                  Sự kết hợp giữa tư duy marketing thương hiệu, nền tảng công cụ số, thiết kế giao
+                  diện và kỹ năng kể chuyện giàu cảm xúc.
                 </p>
               </div>
             </Reveal>
