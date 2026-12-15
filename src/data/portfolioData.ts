@@ -118,18 +118,18 @@ export const EDUCATION_ITEMS: EducationItem[] = [
 export const CERTIFICATIONS: CertificationItem[] = [
   {
     id: 'cert-1',
+    name: 'IELTS Academic — Overall 7.0',
+    issuer: 'IELTS',
+    year: '2022',
+    description:
+      'Thành thạo tiếng Anh học thuật và giao tiếp, đáp ứng tốt yêu cầu làm việc trong môi trường quốc tế.',
+  },
+  {
+    id: 'cert-2',
     name: 'Google Digital Marketing & E-commerce',
     issuer: 'Google',
     year: '2023',
     description: 'Chiến lược tiếp thị số đa kênh, tối ưu SEO/SEM và phân tích dữ liệu chuyển đổi.',
-  },
-  {
-    id: 'cert-2',
-    name: 'Meta Blueprint — Digital Marketing Associate',
-    issuer: 'Meta',
-    year: '2023',
-    description:
-      'Lập kế hoạch truyền thông, tối ưu ngân sách quảng cáo và đo lường hiệu quả trên hệ sinh thái Meta.',
   },
   {
     id: 'cert-3',
