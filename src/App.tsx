@@ -122,9 +122,15 @@ export default function App() {
 
   const scrollToSection = useCallback((sectionId: SectionId) => {
     const element = document.getElementById(sectionId);
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
+    if (!element) return;
+
+    const targetEl = (element.firstElementChild as HTMLElement | null) ?? element;
+    const headerHeight = document.querySelector('header')?.getBoundingClientRect().height ?? 64;
+    const gapBelowHeader = 24;
+    const targetTop =
+      window.scrollY + targetEl.getBoundingClientRect().top - headerHeight - gapBelowHeader;
+
+    window.scrollTo({ top: Math.max(0, targetTop), behavior: 'smooth' });
   }, []);
 
   const scrollToTop = useCallback(() => {
