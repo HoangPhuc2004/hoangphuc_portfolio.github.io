@@ -455,7 +455,7 @@ export default function App() {
                     04 / Dự án & Chiến dịch
                   </p>
                   <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-title leading-tight">
-                    Chiến dịch & Case Study tiêu biểu
+                    Các dự án
                   </h2>
                   <p className="mt-3 text-slate-600">
                     Các chiến dịch truyền thông tích hợp đã thực hiện cùng thương hiệu, tập trung
