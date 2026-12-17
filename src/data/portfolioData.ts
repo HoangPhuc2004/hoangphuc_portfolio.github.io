@@ -83,11 +83,9 @@ export const PROFILE = {
   email: 'hphuc04.working@gmail.com',
   phone: '+84 867 416 616',
   socials: {
-    linkedin: 'https://linkedin.com',
-    facebook: 'https://facebook.com',
-    instagram: 'https://instagram.com',
-    tiktok: 'https://tiktok.com',
-    behance: 'https://behance.net',
+    linkedin: 'https://www.linkedin.com/in/hphuc04/',
+    facebook: 'https://web.facebook.com/phucphamhoang.2004/',
+    instagram: 'https://www.instagram.com/ld.boo/',
   },
   stats: [
     {

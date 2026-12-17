@@ -2,11 +2,9 @@ import { Mail, MapPin, Phone } from 'lucide-react';
 import { PROFILE } from '../data/portfolioData';
 import Reveal from './Reveal';
 import {
-  BehanceIcon,
   FacebookIcon,
   InstagramIcon,
   LinkedInIcon,
-  TikTokIcon,
 } from './SocialIcons';
 
 export default function ContactSection() {
@@ -109,24 +107,6 @@ export default function ContactSection() {
                   className="inline-flex items-center justify-center w-11 h-11 rounded-xl border border-slate-200 bg-white text-title hover:border-brand hover:bg-brand hover:text-white hover:-translate-y-0.5 transition-all duration-200"
                 >
                   <InstagramIcon />
-                </a>
-                <a
-                  href={PROFILE.socials.tiktok}
-                  target="_blank"
-                  rel="noreferrer"
-                  aria-label="TikTok"
-                  className="inline-flex items-center justify-center w-11 h-11 rounded-xl border border-slate-200 bg-white text-title hover:border-brand hover:bg-brand hover:text-white hover:-translate-y-0.5 transition-all duration-200"
-                >
-                  <TikTokIcon />
-                </a>
-                <a
-                  href={PROFILE.socials.behance}
-                  target="_blank"
-                  rel="noreferrer"
-                  aria-label="Behance"
-                  className="inline-flex items-center justify-center w-11 h-11 rounded-xl border border-slate-200 bg-white text-title hover:border-brand hover:bg-brand hover:text-white hover:-translate-y-0.5 transition-all duration-200"
-                >
-                  <BehanceIcon />
                 </a>
               </div>
             </div>
