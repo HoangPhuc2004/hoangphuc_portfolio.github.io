@@ -40,24 +40,25 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
     >
       <div
         onClick={(event) => event.stopPropagation()}
-        className="relative w-full max-w-5xl max-h-[90vh] overflow-y-auto rounded-3xl bg-white shadow-2xl border-2 border-slate-200"
+        className="relative flex flex-col w-full max-w-5xl max-h-[90vh] overflow-hidden rounded-3xl bg-white shadow-2xl border-2 border-slate-200"
       >
         <button
           type="button"
           onClick={onClose}
           aria-label="Đóng chi tiết chiến dịch"
-          className="absolute top-6 right-6 sm:top-8 sm:right-8 z-10 inline-flex items-center justify-center w-9 h-9 rounded-full bg-white/95 text-title shadow-sm border border-slate-200 hover:bg-brand-soft hover:text-brand transition-colors cursor-pointer"
+          className="absolute top-6 right-7 sm:top-8 sm:right-9 z-10 inline-flex items-center justify-center w-9 h-9 rounded-full bg-white/95 text-title shadow-sm border border-slate-200 hover:bg-brand-soft hover:text-brand transition-colors cursor-pointer"
         >
           <X className="w-4 h-4" />
         </button>
 
-        <div className="p-4 sm:p-6 pb-0">
-          <div className="aspect-[16/10] sm:aspect-[21/9] w-full overflow-hidden rounded-2xl bg-brand-soft border border-slate-200">
-            <CampaignVisual visualKey={project.visualKey} client={project.client} />
+        <div className="flex-1 overflow-y-auto">
+          <div className="p-4 sm:p-6 pb-0">
+            <div className="aspect-[16/10] sm:aspect-[21/9] w-full overflow-hidden rounded-2xl bg-brand-soft border border-slate-200">
+              <CampaignVisual visualKey={project.visualKey} client={project.client} />
+            </div>
           </div>
-        </div>
 
-        <div className="p-6 sm:p-8 space-y-6">
+          <div className="p-6 sm:p-8 space-y-6">
           <div className="space-y-2">
             <h3
               id="project-modal-title"
@@ -126,6 +127,7 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
             >
               Đóng
             </button>
+          </div>
           </div>
         </div>
       </div>
