@@ -483,22 +483,8 @@ export default function App() {
                         {project.shortDescription}
                       </p>
 
-                      {/* Key Result Metrics */}
-                      <div className="grid grid-cols-3 gap-1.5 mt-4 p-2.5 rounded-xl bg-brand-soft border border-sky/45">
-                        {project.metrics.map((metric) => (
-                          <div key={metric.label} className="text-center">
-                            <p className="text-sm font-bold text-title tracking-tight">
-                              {metric.value}
-                            </p>
-                            <p className="text-[10px] font-medium text-slate-600 mt-0.5 truncate">
-                              {metric.label}
-                            </p>
-                          </div>
-                        ))}
-                      </div>
-
                       {/* Action Button */}
-                      <div className="flex items-center justify-start pt-3.5 mt-3.5 border-t border-slate-100">
+                      <div className="flex items-center justify-start pt-3.5 mt-4 border-t border-slate-100">
                         <button
                           type="button"
                           onClick={(event) => {
