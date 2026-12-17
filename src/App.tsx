@@ -458,8 +458,9 @@ export default function App() {
                     Các dự án
                   </h2>
                   <p className="mt-3 text-slate-600">
-                    Các chiến dịch truyền thông tích hợp đã thực hiện cùng thương hiệu, tập trung
-                    vào độ phủ, mức độ gắn kết và hiệu quả tăng trưởng thực tế.
+                    Những dự án truyền thông và Marketing mình tham gia trong câu lạc bộ và thời gian
+                    thực tập, nơi mình học cách biến ý tưởng thành chiến dịch có độ phủ, có tương tác
+                    và tạo ra kết quả thực tế.
                   </p>
                 </div>
               </div>
