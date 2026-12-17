@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import {
   ArrowRight,
   ArrowUp,
@@ -18,14 +18,12 @@ import Header from './components/Header';
 import ProjectModal from './components/ProjectModal';
 import Reveal from './components/Reveal';
 import {
-  CAMPAIGN_FILTERS,
   CERTIFICATIONS,
   EDUCATION_ITEMS,
   NAV_ITEMS,
   PROFILE,
   PROJECTS,
   SKILL_GROUPS,
-  type CampaignFilter,
   type ProjectItem,
   type SectionId,
 } from './data/portfolioData';
@@ -59,7 +57,6 @@ export default function App() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [showBackToTop, setShowBackToTop] = useState(false);
   const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
-  const [activeFilter, setActiveFilter] = useState<CampaignFilter>('Tất cả');
   const [openSkillGroups, setOpenSkillGroups] = useState<Record<string, boolean>>({
     expertise: false,
     digital: false,
@@ -72,11 +69,6 @@ export default function App() {
       [groupId]: !prev[groupId],
     }));
   }, []);
-
-  const filteredProjects = useMemo(() => {
-    if (activeFilter === 'Tất cả') return PROJECTS;
-    return PROJECTS.filter((project) => project.campaignType === activeFilter);
-  }, [activeFilter]);
 
   useEffect(() => {
     let ticking = false;
@@ -464,57 +456,16 @@ export default function App() {
                   </p>
                 </div>
               </div>
-
-              {/* Campaign Category Filter Buttons */}
-              <div
-                role="group"
-                aria-label="Lọc chiến dịch theo danh mục"
-                className="flex flex-wrap items-center gap-2.5 mb-10"
-              >
-                {CAMPAIGN_FILTERS.map((filter) => {
-                  const isActive = activeFilter === filter;
-                  return (
-                    <button
-                      key={filter}
-                      type="button"
-                      aria-pressed={isActive}
-                      onClick={() => setActiveFilter(filter)}
-                      className={`px-4 py-2 rounded-full text-sm font-semibold transition-all duration-200 cursor-pointer ${
-                        isActive
-                          ? 'bg-brand text-white shadow-sm shadow-brand/25'
-                          : 'bg-white text-slate-700 border border-slate-200 hover:border-brand/50 hover:text-title'
-                      }`}
-                    >
-                      {filter}
-                    </button>
-                  );
-                })}
-              </div>
             </Reveal>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-7">
-              {filteredProjects.map((project, index) => (
+              {PROJECTS.map((project, index) => (
                 <Reveal key={project.id} delay={index * 90} className="h-full">
                   <article className="group h-full flex flex-col rounded-3xl border border-slate-200/90 bg-white overflow-hidden shadow-xs transition-all duration-300 hover:border-brand/50 hover:shadow-xl hover:shadow-title/8 hover:-translate-y-1">
                     {/* Campaign Visual */}
                     <div className="relative aspect-[16/10] w-full overflow-hidden border-b border-slate-100">
                       <div className="w-full h-full transition-transform duration-500 group-hover:scale-105">
                         <CampaignVisual visualKey={project.visualKey} client={project.client} />
-                      </div>
-                      {/* Campaign Type Tags Overlay */}
-                      <div className="absolute top-4 left-4 flex flex-wrap gap-1.5">
-                        {project.tags.map((tag, tagIdx) => (
-                          <span
-                            key={tag}
-                            className={`px-3 py-1 rounded-full text-xs font-semibold backdrop-blur-sm shadow-xs ${
-                              tagIdx === 0
-                                ? 'bg-title text-white'
-                                : 'bg-white/95 text-title'
-                            }`}
-                          >
-                            {tag}
-                          </span>
-                        ))}
                       </div>
                     </div>
 

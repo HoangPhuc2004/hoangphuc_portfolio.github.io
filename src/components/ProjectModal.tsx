@@ -57,19 +57,9 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
 
         <div className="p-6 sm:p-8 space-y-6">
           <div className="space-y-2">
-            <div className="flex flex-wrap items-center gap-2">
-              {project.tags.map((tag) => (
-                <span
-                  key={tag}
-                  className="inline-block px-3 py-1 rounded-full text-xs font-semibold bg-sky-soft text-title"
-                >
-                  {tag}
-                </span>
-              ))}
-            </div>
             <h3
               id="project-modal-title"
-              className="font-display text-2xl sm:text-3xl font-bold text-title tracking-tight pt-1"
+              className="font-display text-2xl sm:text-3xl font-bold text-title tracking-tight"
             >
               {project.name}
             </h3>
