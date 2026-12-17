@@ -46,13 +46,13 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
           type="button"
           onClick={onClose}
           aria-label="Đóng chi tiết chiến dịch"
-          className="absolute top-6 right-7 sm:top-8 sm:right-9 z-10 inline-flex items-center justify-center w-9 h-9 rounded-full bg-white/95 text-title shadow-sm border border-slate-200 hover:bg-brand-soft hover:text-brand transition-colors cursor-pointer"
+          className="absolute top-3 right-4 z-10 inline-flex items-center justify-center p-1.5 text-slate-400 hover:text-title transition-colors cursor-pointer"
         >
-          <X className="w-4 h-4" />
+          <X className="w-5 h-5" />
         </button>
 
         <div className="flex-1 overflow-y-auto">
-          <div className="p-4 sm:p-6 pb-0">
+          <div className="px-4 sm:px-6 pt-10 sm:pt-11">
             <div className="aspect-[16/10] sm:aspect-[21/9] w-full overflow-hidden rounded-2xl bg-brand-soft border border-slate-200">
               <CampaignVisual visualKey={project.visualKey} client={project.client} />
             </div>
