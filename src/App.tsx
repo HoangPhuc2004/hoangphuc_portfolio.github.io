@@ -458,10 +458,13 @@ export default function App() {
               </div>
             </Reveal>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-7">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
               {PROJECTS.map((project, index) => (
-                <Reveal key={project.id} delay={index * 90} className="h-full">
-                  <article className="group h-full flex flex-col rounded-3xl border border-slate-200/90 bg-white overflow-hidden shadow-xs transition-all duration-300 hover:border-brand/50 hover:shadow-xl hover:shadow-title/8 hover:-translate-y-1">
+                <Reveal key={project.id} delay={index * 70} className="h-full">
+                  <article
+                    onClick={() => setSelectedProject(project)}
+                    className="group h-full flex flex-col rounded-2xl border border-slate-200/90 bg-white overflow-hidden shadow-xs transition-all duration-300 hover:border-brand/50 hover:shadow-lg hover:shadow-title/8 hover:-translate-y-1 cursor-pointer"
+                  >
                     {/* Campaign Visual */}
                     <div className="relative aspect-[16/10] w-full overflow-hidden border-b border-slate-100">
                       <div className="w-full h-full transition-transform duration-500 group-hover:scale-105">
@@ -470,25 +473,25 @@ export default function App() {
                     </div>
 
                     {/* Card Body */}
-                    <div className="flex-1 flex flex-col p-6 sm:p-7">
-                      <p className="text-xs font-semibold uppercase tracking-wider text-brand">
-                        Khách hàng: {project.client}
+                    <div className="flex-1 flex flex-col p-4 sm:p-5">
+                      <p className="text-[11px] font-semibold uppercase tracking-wider text-brand truncate">
+                        {project.client}
                       </p>
-                      <h3 className="font-display text-xl sm:text-2xl font-bold text-title mt-1.5 leading-snug group-hover:text-brand transition-colors">
+                      <h3 className="font-display text-base sm:text-lg font-bold text-title mt-1 leading-snug line-clamp-2 group-hover:text-brand transition-colors">
                         {project.name}
                       </h3>
-                      <p className="text-sm text-slate-600 leading-relaxed mt-2.5 flex-1">
+                      <p className="text-xs sm:text-sm text-slate-600 leading-relaxed mt-2 line-clamp-2 flex-1">
                         {project.shortDescription}
                       </p>
 
                       {/* Key Result Metrics */}
-                      <div className="grid grid-cols-3 gap-2.5 mt-5 p-3.5 rounded-2xl bg-brand-soft border border-sky/45">
+                      <div className="grid grid-cols-3 gap-1.5 mt-4 p-2.5 rounded-xl bg-brand-soft border border-sky/45">
                         {project.metrics.map((metric) => (
                           <div key={metric.label} className="text-center">
-                            <p className="text-base sm:text-lg font-bold text-title tracking-tight">
+                            <p className="text-sm font-bold text-title tracking-tight">
                               {metric.value}
                             </p>
-                            <p className="text-[11px] font-medium text-slate-600 mt-0.5">
+                            <p className="text-[10px] font-medium text-slate-600 mt-0.5 truncate">
                               {metric.label}
                             </p>
                           </div>
@@ -496,23 +499,28 @@ export default function App() {
                       </div>
 
                       {/* Action Buttons */}
-                      <div className="flex items-center gap-2.5 pt-5 mt-5 border-t border-slate-100">
+                      <div className="flex items-center gap-2 pt-3.5 mt-3.5 border-t border-slate-100">
                         <button
                           type="button"
-                          onClick={() => setSelectedProject(project)}
-                          className="flex-1 inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-brand text-white text-xs sm:text-sm font-semibold hover:bg-brand-dark transition-colors cursor-pointer"
+                          onClick={(event) => {
+                            event.stopPropagation();
+                            setSelectedProject(project);
+                          }}
+                          className="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg bg-brand text-white text-xs font-semibold hover:bg-brand-dark transition-colors cursor-pointer"
                         >
-                          <Eye className="w-4 h-4" />
+                          <Eye className="w-3.5 h-3.5" />
                           Xem chi tiết
                         </button>
                         <a
                           href={project.caseStudyUrl}
                           target="_blank"
                           rel="noreferrer"
-                          className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl border border-slate-200 bg-white text-title text-xs sm:text-sm font-semibold hover:border-brand/50 hover:text-brand transition-colors"
+                          onClick={(event) => event.stopPropagation()}
+                          aria-label={`Xem case study ${project.name}`}
+                          className="inline-flex items-center justify-center gap-1 px-3 py-2 rounded-lg border border-slate-200 bg-white text-title text-xs font-semibold hover:border-brand/50 hover:text-brand transition-colors"
                         >
-                          Xem case study
-                          <ArrowUpRight className="w-4 h-4" />
+                          Case study
+                          <ArrowUpRight className="w-3.5 h-3.5" />
                         </a>
                       </div>
                     </div>
