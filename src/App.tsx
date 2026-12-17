@@ -2,7 +2,6 @@ import { useCallback, useEffect, useState } from 'react';
 import {
   ArrowRight,
   ArrowUp,
-  ArrowUpRight,
   Award,
   BarChart3,
   ChevronDown,
@@ -498,30 +497,19 @@ export default function App() {
                         ))}
                       </div>
 
-                      {/* Action Buttons */}
-                      <div className="flex items-center gap-2 pt-3.5 mt-3.5 border-t border-slate-100">
+                      {/* Action Button */}
+                      <div className="flex items-center justify-start pt-3.5 mt-3.5 border-t border-slate-100">
                         <button
                           type="button"
                           onClick={(event) => {
                             event.stopPropagation();
                             setSelectedProject(project);
                           }}
-                          className="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg bg-brand text-white text-xs font-semibold hover:bg-brand-dark transition-colors cursor-pointer"
+                          className="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-lg bg-brand text-white text-xs font-semibold hover:bg-brand-dark transition-colors cursor-pointer"
                         >
                           <Eye className="w-3.5 h-3.5" />
                           Xem chi tiết
                         </button>
-                        <a
-                          href={project.caseStudyUrl}
-                          target="_blank"
-                          rel="noreferrer"
-                          onClick={(event) => event.stopPropagation()}
-                          aria-label={`Xem case study ${project.name}`}
-                          className="inline-flex items-center justify-center gap-1 px-3 py-2 rounded-lg border border-slate-200 bg-white text-title text-xs font-semibold hover:border-brand/50 hover:text-brand transition-colors"
-                        >
-                          Case study
-                          <ArrowUpRight className="w-3.5 h-3.5" />
-                        </a>
                       </div>
                     </div>
                   </article>
