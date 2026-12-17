@@ -80,8 +80,8 @@ export const PROFILE = {
   location: 'TP. Hồ Chí Minh, Việt Nam',
   bio: 'Xin chào, mình là Hoàng Phúc, cử nhân Thương mại điện tử với niềm đam mê dành cho truyền thông và Marketing. Mình tin rằng mỗi hành trình đều bắt đầu từ một niềm đam mê, và của mình bắt đầu từ việc tò mò xem điều gì khiến một thương hiệu được nhớ đến, một nội dung được lan tỏa, một khách hàng quyết định nhấn "mua". Nền tảng về thương mại điện tử giúp mình nhìn Marketing bằng cả góc độ sáng tạo lẫn dữ liệu: hiểu hành vi người dùng, tối ưu chuyển đổi và đo lường hiệu quả. Hiện mình đang tìm kiếm cơ hội để học hỏi, đóng góp và phát triển trong lĩnh vực truyền thông - Marketing.',
   avatar: `${import.meta.env.BASE_URL}images/profile_picture.png`,
-  email: 'minhquan.comms@example.com',
-  phone: '+84 912 345 678',
+  email: 'hphuc04.working@gmail.com',
+  phone: '+84 867 416 616',
   socials: {
     linkedin: 'https://linkedin.com',
     facebook: 'https://facebook.com',
