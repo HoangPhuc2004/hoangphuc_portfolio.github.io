@@ -84,7 +84,7 @@ export const PROFILE = {
   phone: '+84 867 416 616',
   socials: {
     linkedin: 'https://www.linkedin.com/in/hphuc04/',
-    facebook: 'https://web.facebook.com/phucphamhoang.2004/',
+    facebook: 'https://www.facebook.com/phucphamhoang.2004/',
     instagram: 'https://www.instagram.com/ld.boo/',
   },
   stats: [
