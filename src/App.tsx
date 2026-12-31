@@ -1,7 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import {
   ArrowDown,
-  ArrowRight,
   ArrowUp,
   Award,
   BarChart3,
@@ -208,7 +207,7 @@ export default function App() {
           />
 
           <div className={`${FRAME} relative flex min-h-[min(860px,100svh)] flex-col pt-20 sm:pt-22`}>
-            <div className="flex flex-1 flex-col justify-start pt-6 sm:pt-10 pb-8 sm:pb-12">
+            <div className="flex flex-1 flex-col items-center justify-center py-12 sm:py-16 text-center">
               <Reveal>
                 <div className="space-y-6">
                   <h1
@@ -218,37 +217,9 @@ export default function App() {
                     {PROFILE.fullName}
                   </h1>
 
-                  <p className="max-w-[72ch] text-sm sm:text-base leading-[1.8] text-[#edf1ff]">
+                  <p className="mx-auto max-w-[72ch] text-sm sm:text-base leading-[1.85] text-[#edf1ff]">
                     {PROFILE.bio}
                   </p>
-
-                  {/* 2 Highlight Stats */}
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-3xl">
-                    {PROFILE.stats.map((stat) => (
-                      <div
-                        key={stat.label}
-                        className="rounded-lg border border-white/25 bg-[#0d1430]/55 backdrop-blur-sm p-5 transition-transform duration-200 hover:-translate-y-0.5 hover:border-[#cbd6ff]/60"
-                      >
-                        <p className="text-xl sm:text-2xl font-bold text-[#f7f8ff] tracking-tight">
-                          {stat.value}
-                        </p>
-                        <p className="text-xs sm:text-sm font-medium text-[#d8e1ff] leading-relaxed mt-1.5">
-                          {stat.label}
-                        </p>
-                      </div>
-                    ))}
-                  </div>
-
-                  <div className="flex flex-wrap items-center gap-4 pt-1">
-                    <button
-                      type="button"
-                      onClick={() => scrollToSection('contact')}
-                      className="inline-flex min-h-11 items-center justify-center gap-2 px-6 py-3 rounded-lg bg-[#cbd6ff] text-[#0d1430] text-sm font-semibold hover:bg-white hover:-translate-y-0.5 active:translate-y-0 transition-all duration-200 cursor-pointer"
-                    >
-                      Liên hệ tôi
-                      <ArrowRight className="w-4 h-4" />
-                    </button>
-                  </div>
                 </div>
               </Reveal>
             </div>
