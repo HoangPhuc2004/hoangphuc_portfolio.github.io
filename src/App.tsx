@@ -216,7 +216,6 @@ export default function App() {
                     className="text-[clamp(1.7rem,5.6vw,5.75rem)] leading-[1.06] font-bold tracking-[-0.045em] text-[#f7f8ff] drop-shadow-sm whitespace-nowrap"
                   >
                     {PROFILE.fullName}
-                    <span className="text-[#b6c7ff]">.</span>
                   </h1>
 
                   <p className="max-w-[72ch] text-sm sm:text-base leading-[1.8] text-[#edf1ff]">
