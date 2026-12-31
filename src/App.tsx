@@ -52,9 +52,13 @@ const SKILL_STYLES = {
 } as const;
 
 const FRAME = 'mx-auto w-full max-w-[1600px] px-5 sm:px-10 lg:px-16';
-const NOTE = 'font-mono text-[13px] sm:text-[14px] tracking-[0.12em] uppercase whitespace-nowrap';
+const NOTE = 'font-mono text-[14px] sm:text-[15px] tracking-[0.12em] uppercase whitespace-nowrap';
 const SECTION_HEADING =
-  'text-[clamp(1.4rem,3.5vw,3.5rem)] leading-[1.1] font-bold tracking-[-0.04em] text-[#f7f8ff] sm:whitespace-nowrap';
+  'text-[clamp(1.5rem,3.3vw,3.15rem)] leading-[1.1] font-bold tracking-[-0.04em] text-[#f7f8ff] sm:whitespace-nowrap';
+const SECTION_SUBTITLE = 'text-[15.5px] sm:text-[17px] leading-[1.7] text-[#c4cbe6]';
+const CARD_TITLE = 'text-[19px] sm:text-[21px] leading-snug font-bold text-[#f7f8ff]';
+const BODY_TEXT = 'text-[14.5px] leading-[1.65] text-[#dbe2ff]';
+const META_TEXT = 'font-mono text-[12px] uppercase tracking-[0.14em]';
 
 export default function App() {
   const [activeSection, setActiveSection] = useState<SectionId>('about');
@@ -194,7 +198,7 @@ export default function App() {
                     {PROFILE.fullName}
                   </h1>
 
-                  <p className="max-w-[72ch] text-sm sm:text-base leading-[1.85] text-[#edf1ff]">
+                  <p className="max-w-[72ch] text-[15.5px] sm:text-[17px] leading-[1.8] text-[#edf1ff]">
                     {PROFILE.bio}
                   </p>
                 </div>
@@ -232,13 +236,10 @@ export default function App() {
         >
           <Reveal>
             <div className="space-y-1.5 mb-5">
-              <h2
-                id="education-heading"
-                className="text-[clamp(1.35rem,3vw,2.85rem)] leading-[1.1] font-bold tracking-[-0.04em] text-[#f7f8ff] sm:whitespace-nowrap"
-              >
+              <h2 id="education-heading" className={SECTION_HEADING}>
                 Hành trình học thuật &amp; Chứng chỉ<span className="text-[#aebfff]">.</span>
               </h2>
-              <p className="text-sm leading-[1.65] text-[#c4cbe6]">
+              <p className={SECTION_SUBTITLE}>
                 Nền tảng bài bản về Thương mại điện tử, Marketing và Truyền thông thương hiệu,
                 kết hợp các chứng chỉ thực chiến quốc tế.
               </p>
@@ -253,7 +254,7 @@ export default function App() {
                   <div className="space-y-4">
                     <div className="flex items-center gap-2 text-[#aebfff]">
                       <GraduationCap className="w-4 h-4 shrink-0" />
-                      <p className="font-mono text-[11px] tracking-[0.16em] uppercase font-semibold">
+                      <p className={`${META_TEXT} font-semibold`}>
                         Học vấn chính quy
                       </p>
                     </div>
@@ -269,22 +270,22 @@ export default function App() {
                             className="absolute -left-[4.5px] top-1.5 size-2 rounded-full bg-[#cbd6ff]"
                           />
                           <div className="flex flex-wrap items-center justify-between gap-2 mb-1.5">
-                            <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#aebfff] font-semibold">
+                            <span className={`${META_TEXT} text-[#aebfff] font-semibold`}>
                               {item.period}
                             </span>
                             {item.badge && (
-                              <span className="text-[11px] font-semibold text-[#0d1430] bg-[#cbd6ff] px-2.5 py-0.5 rounded-full">
+                              <span className="text-[12px] font-semibold text-[#0d1430] bg-[#cbd6ff] px-2.5 py-0.5 rounded-full">
                                 {item.badge}
                               </span>
                             )}
                           </div>
-                          <h3 className="text-lg sm:text-xl leading-snug font-bold text-[#f7f8ff]">
+                          <h3 className={CARD_TITLE}>
                             {item.school}
                           </h3>
-                          <p className="text-[13px] font-medium text-[#b2c3ff] mt-1">
+                          <p className="text-[14.5px] font-medium text-[#b2c3ff] mt-1">
                             {item.major}
                           </p>
-                          <p className="mt-2 text-[13px] leading-[1.6] text-[#dbe2ff]">
+                          <p className={`mt-2 ${BODY_TEXT}`}>
                             {item.description}
                           </p>
                         </article>
@@ -295,26 +296,26 @@ export default function App() {
                   {/* Editorial Metrics Strip */}
                   <div className="border-t border-[#435591]/70 pt-4 grid grid-cols-3 gap-3">
                     <div>
-                      <p className="text-2xl leading-none font-bold text-[#f7f8ff] tracking-tight">
+                      <p className="text-[26px] leading-none font-bold text-[#f7f8ff] tracking-tight">
                         3.01
                       </p>
-                      <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#aebfff] mt-1.5">
+                      <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#aebfff] mt-1.5">
                         Điểm GPA
                       </p>
                     </div>
                     <div className="border-l border-[#435591]/70 pl-3.5">
-                      <p className="text-2xl leading-none font-bold text-[#f7f8ff] tracking-tight">
+                      <p className="text-[26px] leading-none font-bold text-[#f7f8ff] tracking-tight">
                         2026
                       </p>
-                      <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#aebfff] mt-1.5">
+                      <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#aebfff] mt-1.5">
                         Tốt nghiệp
                       </p>
                     </div>
                     <div className="border-l border-[#435591]/70 pl-3.5">
-                      <p className="text-2xl leading-none font-bold text-[#f7f8ff] tracking-tight">
+                      <p className="text-[26px] leading-none font-bold text-[#f7f8ff] tracking-tight">
                         {String(CERTIFICATIONS.length).padStart(2, '0')}
                       </p>
-                      <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#aebfff] mt-1.5">
+                      <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#aebfff] mt-1.5">
                         Chứng chỉ
                       </p>
                     </div>
@@ -326,11 +327,11 @@ export default function App() {
                   <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[#435591]/70 mb-4">
                     <div className="flex items-center gap-2 text-[#aebfff]">
                       <Award className="w-4 h-4 shrink-0" />
-                      <h3 className="font-mono text-[11px] tracking-[0.16em] uppercase font-semibold">
+                      <h3 className={`${META_TEXT} font-semibold`}>
                         Danh mục Chứng chỉ
                       </h3>
                     </div>
-                    <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#c4cbe6]">
+                    <span className={`${META_TEXT} text-[#c4cbe6]`}>
                       {CERTIFICATIONS.length} chứng nhận
                     </span>
                   </div>
@@ -345,26 +346,26 @@ export default function App() {
                       >
                         <div>
                           <div className="flex items-center justify-between gap-2 mb-2">
-                            <span className="font-mono text-[10.5px] uppercase tracking-[0.14em] text-[#aebfff] font-semibold">
+                            <span className={`${META_TEXT} text-[#aebfff] font-semibold`}>
                               {cert.issuer}
                             </span>
-                            <span className="font-mono text-[10.5px] text-[#dbe2ff] bg-[#121c44] border border-[#435591] px-2 py-0.5 rounded">
+                            <span className="font-mono text-[12px] text-[#dbe2ff] bg-[#121c44] border border-[#435591] px-2 py-0.5 rounded">
                               {cert.year}
                             </span>
                           </div>
-                          <h4 className="text-base sm:text-[17px] leading-snug font-bold text-[#f7f8ff] group-hover:text-[#cbd6ff] transition-colors">
+                          <h4 className={`${CARD_TITLE} group-hover:text-[#cbd6ff] transition-colors`}>
                             {cert.name}
                           </h4>
-                          <p className="mt-1.5 text-[13px] leading-[1.55] text-[#dbe2ff]">
+                          <p className={`mt-1.5 ${BODY_TEXT}`}>
                             {cert.description}
                           </p>
                         </div>
 
                         <div className="pt-2.5 mt-3 border-t border-[#435591]/60 flex items-center justify-between">
-                          <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-[#c4cbe6]">
+                          <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#c4cbe6]">
                             Chứng nhận chuyên môn
                           </span>
-                          <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-[#aebfff]">
+                          <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#aebfff]">
                             0{index + 1} / 0{CERTIFICATIONS.length}
                           </span>
                         </div>
@@ -389,7 +390,7 @@ export default function App() {
                 <h2 id="skills-heading" className={SECTION_HEADING}>
                   Năng lực &amp; Công cụ sáng tạo<span className="text-[#aebfff]">.</span>
                 </h2>
-                <p className="text-sm sm:text-base leading-[1.85] text-[#c4cbe6]">
+                <p className={SECTION_SUBTITLE}>
                   Sự kết hợp giữa tư duy marketing thương hiệu, nền tảng công cụ số, thiết kế giao
                   diện và kỹ năng kể chuyện giàu cảm xúc.
                 </p>
@@ -418,10 +419,10 @@ export default function App() {
                             <Icon className="w-5 h-5" />
                           </span>
                           <div className="min-w-0">
-                            <h3 className="text-lg sm:text-xl font-semibold text-[#f7f8ff]">
+                            <h3 className={CARD_TITLE}>
                               {group.title}
                             </h3>
-                            <p className="text-xs sm:text-sm text-[#c4cbe6] mt-0.5">
+                            <p className={`${BODY_TEXT} text-[#c4cbe6] mt-0.5`}>
                               {group.subtitle}
                             </p>
                           </div>
@@ -447,7 +448,7 @@ export default function App() {
                             {group.items.map((skill) => (
                               <span
                                 key={skill.name}
-                                className={`inline-flex items-center px-3.5 py-2 rounded-full text-xs sm:text-sm font-medium border transition-all duration-200 ${style.badge}`}
+                                className={`inline-flex items-center px-3.5 py-2 rounded-full text-[13.5px] sm:text-[14.5px] font-medium border transition-all duration-200 ${style.badge}`}
                               >
                                 {skill.name}
                               </span>
@@ -475,7 +476,7 @@ export default function App() {
                 <h2 id="projects-heading" className={SECTION_HEADING}>
                   Các dự án<span className="text-[#aebfff]">.</span>
                 </h2>
-                <p className="text-sm sm:text-base leading-[1.85] text-[#c4cbe6]">
+                <p className={SECTION_SUBTITLE}>
                   Những dự án truyền thông và Marketing mình tham gia trong câu lạc bộ và thời gian
                   thực tập, nơi mình học cách biến ý tưởng thành chiến dịch có độ phủ, có tương tác
                   và tạo ra kết quả thực tế.
@@ -499,13 +500,13 @@ export default function App() {
 
                     {/* Card Body */}
                     <div className="flex-1 flex flex-col p-5">
-                      <p className="font-mono text-[11px] font-medium uppercase tracking-[0.12em] text-[#aebfff] truncate">
+                      <p className={`${META_TEXT} font-medium text-[#aebfff] truncate`}>
                         {project.client}
                       </p>
-                      <h3 className="text-base sm:text-lg font-bold text-[#f7f8ff] mt-1.5 leading-snug line-clamp-2 group-hover:text-[#cbd6ff] transition-colors">
+                      <h3 className={`${CARD_TITLE} mt-1.5 line-clamp-2 group-hover:text-[#cbd6ff] transition-colors`}>
                         {project.name}
                       </h3>
-                      <p className="text-xs sm:text-sm text-[#dbe2ff] leading-relaxed mt-2 line-clamp-2 flex-1">
+                      <p className={`${BODY_TEXT} mt-2 line-clamp-2 flex-1`}>
                         {project.shortDescription}
                       </p>
 

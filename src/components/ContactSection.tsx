@@ -19,11 +19,11 @@ export default function ContactSection() {
           <div className="space-y-3 mb-10">
             <h2
               id="contact-heading"
-              className="text-[clamp(1.4rem,3.5vw,3.5rem)] leading-[1.1] font-bold tracking-[-0.04em] text-[#f7f8ff] sm:whitespace-nowrap"
+              className="text-[clamp(1.5rem,3.3vw,3.15rem)] leading-[1.1] font-bold tracking-[-0.04em] text-[#f7f8ff] sm:whitespace-nowrap"
             >
               Liên hệ mình<span className="text-[#aebfff]">.</span>
             </h2>
-            <p className="text-sm sm:text-base leading-[1.85] text-[#c4cbe6]">
+            <p className="text-[15.5px] sm:text-[17px] leading-[1.7] text-[#c4cbe6]">
               Kết nối để trao đổi về cơ hội hợp tác trong lĩnh vực truyền thông và Marketing.
             </p>
           </div>
@@ -53,10 +53,10 @@ export default function ContactSection() {
                   <Mail className="w-4 h-4" />
                 </span>
                 <div className="min-w-0">
-                  <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#aebfff]">
+                  <p className="font-mono text-[12px] uppercase tracking-[0.14em] text-[#aebfff]">
                     Email
                   </p>
-                  <p className="text-sm font-medium text-[#f7f8ff] group-hover:text-[#cbd6ff] transition-colors break-all mt-1">
+                  <p className="text-[14.5px] font-medium text-[#f7f8ff] group-hover:text-[#cbd6ff] transition-colors break-all mt-1">
                     {PROFILE.email}
                   </p>
                 </div>
@@ -70,10 +70,10 @@ export default function ContactSection() {
                   <Phone className="w-4 h-4" />
                 </span>
                 <div>
-                  <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#aebfff]">
+                  <p className="font-mono text-[12px] uppercase tracking-[0.14em] text-[#aebfff]">
                     Điện thoại
                   </p>
-                  <p className="text-sm font-medium text-[#f7f8ff] group-hover:text-[#cbd6ff] transition-colors mt-1">
+                  <p className="text-[14.5px] font-medium text-[#f7f8ff] group-hover:text-[#cbd6ff] transition-colors mt-1">
                     {PROFILE.phone}
                   </p>
                 </div>
@@ -84,10 +84,10 @@ export default function ContactSection() {
                   <MapPin className="w-4 h-4" />
                 </span>
                 <div>
-                  <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#aebfff]">
+                  <p className="font-mono text-[12px] uppercase tracking-[0.14em] text-[#aebfff]">
                     Địa điểm
                   </p>
-                  <p className="text-sm font-medium text-[#f7f8ff] mt-1">{PROFILE.location}</p>
+                  <p className="text-[14.5px] font-medium text-[#f7f8ff] mt-1">{PROFILE.location}</p>
                 </div>
               </div>
             </div>
