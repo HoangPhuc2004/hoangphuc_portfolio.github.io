@@ -207,7 +207,7 @@ export default function App() {
           />
 
           <div className={`${FRAME} relative flex min-h-[min(860px,100svh)] flex-col pt-20 sm:pt-22`}>
-            <div className="flex flex-1 flex-col items-center justify-center py-12 sm:py-16 text-center">
+            <div className="flex flex-1 flex-col items-start justify-center py-12 sm:py-16 text-left">
               <Reveal>
                 <div className="space-y-6">
                   <h1
@@ -217,7 +217,7 @@ export default function App() {
                     {PROFILE.fullName}
                   </h1>
 
-                  <p className="mx-auto max-w-[72ch] text-sm sm:text-base leading-[1.85] text-[#edf1ff]">
+                  <p className="max-w-[72ch] text-sm sm:text-base leading-[1.85] text-[#edf1ff]">
                     {PROFILE.bio}
                   </p>
                 </div>
