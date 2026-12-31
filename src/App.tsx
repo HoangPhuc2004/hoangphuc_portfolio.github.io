@@ -215,82 +215,75 @@ export default function App() {
         <section
           id="about"
           aria-labelledby="intro-heading"
-          className="relative isolate overflow-hidden bg-[#1535b0] bg-[radial-gradient(ellipse_at_77%_38%,#294ed5_0%,#183bbf_34%,#102786_76%,#101e61_100%)]"
+          className="relative isolate overflow-hidden bg-[#1535b0]"
         >
+          <img
+            src={`${import.meta.env.BASE_URL}images/hero-bg.png`}
+            alt={`Ảnh nền giới thiệu của ${PROFILE.fullName}`}
+            className="absolute inset-0 -z-20 h-full w-full object-cover object-center"
+          />
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(to_right,#ffffff10_1px,transparent_1px),linear-gradient(to_bottom,#ffffff10_1px,transparent_1px)] bg-[size:72px_72px] [mask-image:radial-gradient(ellipse_at_72%_50%,black,transparent_85%)]"
+            className="pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgba(13,20,48,0.82)_0%,rgba(13,20,48,0.52)_48%,rgba(13,20,48,0.2)_100%)]"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgba(13,20,48,0.42)_0%,rgba(13,20,48,0.08)_40%,rgba(13,20,48,0.68)_100%)]"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(to_right,#ffffff0d_1px,transparent_1px),linear-gradient(to_bottom,#ffffff0d_1px,transparent_1px)] bg-[size:72px_72px] [mask-image:radial-gradient(ellipse_at_72%_50%,black,transparent_85%)]"
           />
           <Orbit />
 
           <div className={`${FRAME} relative flex min-h-[min(900px,100svh)] flex-col pt-24 sm:pt-28`}>
-            <div className="flex flex-1 flex-col justify-end py-10 sm:py-14 gap-10">
+            <div className="flex flex-1 flex-col justify-end py-10 sm:py-14">
               <Reveal>
-                <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-end">
-                  {/* Main Text Column */}
-                  <div className="lg:col-span-8 space-y-7">
-                    <div>
-                      <p className={`${NOTE} mb-5 flex items-center gap-3 text-[#e0e7ff]`}>
-                        <span aria-hidden="true" className="h-px w-7 bg-current" />
-                        Xin chào, mình là
-                      </p>
-                      <h1
-                        id="intro-heading"
-                        className="text-[clamp(2.9rem,8.2vw,7.75rem)] leading-[0.98] font-bold tracking-[-0.06em] text-[#f7f8ff]"
-                      >
-                        {PROFILE.fullName}
-                        <span className="text-[#b6c7ff]">.</span>
-                      </h1>
-                    </div>
-
-                    <p className="max-w-[66ch] text-sm/6 sm:text-base/7 text-[#e0e7ff]">
-                      {PROFILE.bio}
+                <div className="max-w-4xl space-y-7">
+                  <div>
+                    <p className={`${NOTE} mb-5 flex items-center gap-3 text-[#e0e7ff]`}>
+                      <span aria-hidden="true" className="h-px w-7 bg-current" />
+                      Xin chào, mình là
                     </p>
-
-                    {/* 2 Highlight Stats */}
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-3xl">
-                      {PROFILE.stats.map((stat) => (
-                        <div
-                          key={stat.label}
-                          className="rounded-lg border border-white/25 bg-[#0d1430]/35 backdrop-blur-xs p-5 transition-transform duration-200 hover:-translate-y-0.5 hover:border-[#cbd6ff]/60"
-                        >
-                          <p className="text-xl sm:text-2xl font-bold text-[#f7f8ff] tracking-tight">
-                            {stat.value}
-                          </p>
-                          <p className="text-xs sm:text-sm font-medium text-[#d8e1ff] leading-relaxed mt-1.5">
-                            {stat.label}
-                          </p>
-                        </div>
-                      ))}
-                    </div>
-
-                    <div className="flex flex-wrap items-center gap-4 pt-1">
-                      <button
-                        type="button"
-                        onClick={() => scrollToSection('contact')}
-                        className="inline-flex min-h-11 items-center justify-center gap-2 px-6 py-3 rounded-lg bg-[#cbd6ff] text-[#0d1430] text-sm font-semibold hover:bg-white hover:-translate-y-0.5 active:translate-y-0 transition-all duration-200 cursor-pointer"
-                      >
-                        Liên hệ tôi
-                        <ArrowRight className="w-4 h-4" />
-                      </button>
-                    </div>
+                    <h1
+                      id="intro-heading"
+                      className="text-[clamp(2.9rem,8.5vw,8rem)] leading-[0.98] font-bold tracking-[-0.06em] text-[#f7f8ff] drop-shadow-sm"
+                    >
+                      {PROFILE.fullName}
+                      <span className="text-[#b6c7ff]">.</span>
+                    </h1>
                   </div>
 
-                  {/* Profile Portrait Column */}
-                  <div className="lg:col-span-4 flex justify-start lg:justify-end">
-                    <div className="relative w-56 sm:w-64 lg:w-full max-w-[330px]">
+                  <p className="max-w-[64ch] text-sm/6 sm:text-base/7 text-[#edf1ff]">
+                    {PROFILE.bio}
+                  </p>
+
+                  {/* 2 Highlight Stats */}
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-3xl">
+                    {PROFILE.stats.map((stat) => (
                       <div
-                        aria-hidden="true"
-                        className="absolute -inset-2.5 rounded-lg border border-white/25 -z-10 translate-x-2 translate-y-2"
-                      />
-                      <div className="aspect-[4/5] overflow-hidden rounded-lg border border-white/30 bg-[#101e61] shadow-2xl shadow-[#070b1d]/40">
-                        <img
-                          src={PROFILE.avatar}
-                          alt={`Ảnh đại diện của ${PROFILE.fullName}`}
-                          className="w-full h-full object-cover object-center transition-transform duration-500 hover:scale-[1.03]"
-                        />
+                        key={stat.label}
+                        className="rounded-lg border border-white/25 bg-[#0d1430]/55 backdrop-blur-sm p-5 transition-transform duration-200 hover:-translate-y-0.5 hover:border-[#cbd6ff]/60"
+                      >
+                        <p className="text-xl sm:text-2xl font-bold text-[#f7f8ff] tracking-tight">
+                          {stat.value}
+                        </p>
+                        <p className="text-xs sm:text-sm font-medium text-[#d8e1ff] leading-relaxed mt-1.5">
+                          {stat.label}
+                        </p>
                       </div>
-                    </div>
+                    ))}
+                  </div>
+
+                  <div className="flex flex-wrap items-center gap-4 pt-1">
+                    <button
+                      type="button"
+                      onClick={() => scrollToSection('contact')}
+                      className="inline-flex min-h-11 items-center justify-center gap-2 px-6 py-3 rounded-lg bg-[#cbd6ff] text-[#0d1430] text-sm font-semibold hover:bg-white hover:-translate-y-0.5 active:translate-y-0 transition-all duration-200 cursor-pointer"
+                    >
+                      Liên hệ tôi
+                      <ArrowRight className="w-4 h-4" />
+                    </button>
                   </div>
                 </div>
               </Reveal>
