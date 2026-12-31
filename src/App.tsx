@@ -311,7 +311,9 @@ export default function App() {
           </div>
         </section>
 
-        {/* 2. EDUCATION & CERTIFICATIONS (#education) */}
+        {/* Lower sections wrapper with bright blue + navy gradient */}
+        <div className="relative bg-[#0d1430] bg-[radial-gradient(ellipse_at_86%_14%,rgba(72,149,255,0.34)_0%,transparent_46%),radial-gradient(ellipse_at_10%_48%,rgba(41,98,255,0.38)_0%,transparent_50%),radial-gradient(ellipse_at_84%_82%,rgba(56,189,248,0.24)_0%,transparent_48%),linear-gradient(180deg,#0d1430_0%,#122770_26%,#1a3fc4_56%,#132873_84%,#0d1430_100%)]">
+          {/* 2. EDUCATION & CERTIFICATIONS (#education) */}
         <section
           id="education"
           aria-labelledby="education-heading"
@@ -555,6 +557,7 @@ export default function App() {
 
         {/* 5. CONTACT (#contact) */}
         <ContactSection />
+        </div>
       </main>
 
       {/* FOOTER */}
