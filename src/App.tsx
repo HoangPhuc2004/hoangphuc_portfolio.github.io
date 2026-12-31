@@ -54,9 +54,9 @@ const SKILL_STYLES = {
 const FRAME = 'mx-auto w-full max-w-[1600px] px-5 sm:px-10 lg:px-16';
 const NOTE = 'font-mono text-[14px] sm:text-[15px] tracking-[0.12em] uppercase whitespace-nowrap';
 const SECTION_HEADING =
-  'font-display text-[clamp(2rem,4vw,3.85rem)] leading-[1.06] font-semibold tracking-[-0.015em] text-[#f7f8ff] sm:whitespace-nowrap';
+  'font-display text-[clamp(1.5rem,3.3vw,3.15rem)] leading-[1.1] font-bold tracking-[-0.04em] text-[#f7f8ff] sm:whitespace-nowrap';
 const SECTION_SUBTITLE = 'text-[15.5px] sm:text-[17px] leading-[1.7] text-[#c4cbe6]';
-const CARD_TITLE = 'font-display text-[23px] sm:text-[26px] leading-[1.18] font-semibold text-[#f7f8ff]';
+const CARD_TITLE = 'font-display text-[19px] sm:text-[21px] leading-snug font-bold text-[#f7f8ff]';
 const BODY_TEXT = 'text-[14.5px] leading-[1.65] text-[#dbe2ff]';
 const META_TEXT = 'font-mono text-[12px] uppercase tracking-[0.14em]';
 
@@ -193,7 +193,7 @@ export default function App() {
                 <div className="space-y-6">
                   <h1
                     id="intro-heading"
-                    className="font-display text-[clamp(2.4rem,6.8vw,6.8rem)] leading-[1.02] font-semibold tracking-[-0.02em] text-[#f7f8ff] drop-shadow-sm whitespace-nowrap"
+                    className="font-display text-[clamp(1.7rem,5.6vw,5.75rem)] leading-[1.06] font-bold tracking-[-0.045em] text-[#f7f8ff] drop-shadow-sm whitespace-nowrap"
                   >
                     {PROFILE.fullName}
                   </h1>

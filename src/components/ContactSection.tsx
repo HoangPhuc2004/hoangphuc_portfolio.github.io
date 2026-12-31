@@ -19,7 +19,7 @@ export default function ContactSection() {
           <div className="space-y-3 mb-10">
             <h2
               id="contact-heading"
-              className="font-display text-[clamp(2rem,4vw,3.85rem)] leading-[1.06] font-semibold tracking-[-0.015em] text-[#f7f8ff] sm:whitespace-nowrap"
+              className="font-display text-[clamp(1.5rem,3.3vw,3.15rem)] leading-[1.1] font-bold tracking-[-0.04em] text-[#f7f8ff] sm:whitespace-nowrap"
             >
               Liên hệ mình<span className="text-[#aebfff]">.</span>
             </h2>
