@@ -68,25 +68,24 @@ export default function Header({
         ref={headerRef}
         className={`fixed top-0 inset-x-0 z-50 transition-all duration-300 ${
           isScrolled || mobileOpen
-            ? 'bg-white/95 backdrop-blur-md shadow-sm border-b border-slate-200/80'
-            : 'bg-white/85 backdrop-blur-sm border-b border-transparent'
+            ? 'bg-[#0d1430]/92 backdrop-blur-md border-b border-[#435591]'
+            : 'bg-transparent border-b border-white/25'
         }`}
       >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+        <div className="mx-auto w-full max-w-[1600px] px-5 sm:px-10 lg:px-16 py-3 sm:py-4 flex items-center justify-between gap-x-8">
           {/* Brand / Logo */}
           <button
             type="button"
             onClick={handleLogoClick}
-            className="inline-flex items-center text-left rounded-lg py-1 pr-2 text-title hover:text-brand transition-colors cursor-pointer"
+            className="inline-flex min-h-11 items-center gap-3 text-left font-semibold tracking-tight text-[#f7f8ff] hover:text-[#cbd6ff] transition-colors cursor-pointer"
             aria-label="Về đầu trang"
           >
-            <span className="font-bold text-base sm:text-lg tracking-tight">
-              {PROFILE.brandName}
-            </span>
+            <span aria-hidden="true" className="size-2 rotate-45 bg-[#cbd6ff] shrink-0" />
+            <span>{PROFILE.brandName}</span>
           </button>
 
           {/* Desktop Navigation (>= 768px) */}
-          <nav aria-label="Điều hướng chính" className="hidden md:flex items-center gap-1">
+          <nav aria-label="Điều hướng chính" className="hidden md:flex items-center gap-x-6 lg:gap-x-10">
             {NAV_ITEMS.map((item) => {
               const isActive = activeSection === item.id;
               return (
@@ -95,29 +94,28 @@ export default function Header({
                   type="button"
                   onClick={() => onNavigate(item.id)}
                   aria-current={isActive ? 'location' : undefined}
-                  className={`relative px-3.5 py-2 rounded-lg text-sm font-bold transition-all duration-200 cursor-pointer ${
+                  className={`inline-flex min-h-11 items-center text-sm font-medium underline-offset-8 transition-colors cursor-pointer ${
                     isActive
-                      ? 'text-title bg-sky-soft'
-                      : 'text-slate-600 hover:text-title hover:bg-brand-soft'
+                      ? 'text-[#f7f8ff] underline decoration-[#cbd6ff] decoration-2'
+                      : 'text-[#edf1ff]/85 hover:text-[#f7f8ff] hover:underline'
                   }`}
                 >
                   {item.label}
-                  <span
-                    aria-hidden="true"
-                    className={`absolute left-3.5 right-3.5 bottom-1 h-0.5 rounded-full bg-brand transition-transform duration-200 origin-center ${
-                      isActive ? 'scale-x-100' : 'scale-x-0'
-                    }`}
-                  />
                 </button>
               );
             })}
           </nav>
 
+          {/* Right Meta Label */}
+          <span className="hidden lg:block font-mono text-[13px] tracking-[0.12em] uppercase text-[#d8e1ff]">
+            Việt Nam / GMT+7
+          </span>
+
           {/* Mobile Hamburger Button (< 768px) */}
           <button
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
-            className="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-lg text-title hover:text-brand hover:bg-brand-soft transition-colors cursor-pointer"
+            className="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-lg text-[#f7f8ff] hover:bg-white/10 transition-colors cursor-pointer"
             aria-expanded={mobileOpen}
             aria-controls="mobile-nav-menu"
             aria-label={mobileOpen ? 'Đóng menu điều hướng' : 'Mở menu điều hướng'}
@@ -129,11 +127,11 @@ export default function Header({
         {/* Mobile Dropdown Navigation Panel */}
         <div
           id="mobile-nav-menu"
-          className={`md:hidden overflow-hidden transition-all duration-250 ease-out border-t border-slate-200/80 bg-white ${
+          className={`md:hidden overflow-hidden transition-all duration-250 ease-out border-t border-[#435591] bg-[#0d1430]/98 ${
             mobileOpen ? 'max-h-96 opacity-100' : 'max-h-0 opacity-0 border-t-0 pointer-events-none'
           }`}
         >
-          <nav aria-label="Điều hướng di động" className="px-4 py-3 flex flex-col gap-1">
+          <nav aria-label="Điều hướng di động" className="px-5 py-3 flex flex-col gap-1">
             {NAV_ITEMS.map((item) => {
               const isActive = activeSection === item.id;
               return (
@@ -143,15 +141,15 @@ export default function Header({
                   tabIndex={mobileOpen ? 0 : -1}
                   onClick={() => handleMobileLinkClick(item.id)}
                   aria-current={isActive ? 'location' : undefined}
-                  className={`w-full text-left px-4 py-3 rounded-xl text-sm font-bold transition-colors flex items-center justify-between cursor-pointer ${
+                  className={`w-full text-left px-4 py-3 rounded-lg text-sm font-medium transition-colors flex items-center justify-between cursor-pointer ${
                     isActive
-                      ? 'bg-sky-soft text-title'
-                      : 'text-slate-700 hover:bg-brand-soft hover:text-title'
+                      ? 'bg-[#1a285b] text-[#f7f8ff]'
+                      : 'text-[#dbe2ff] hover:bg-[#1a285b]/60 hover:text-[#f7f8ff]'
                   }`}
                 >
                   <span>{item.label}</span>
                   {isActive && (
-                    <span aria-hidden="true" className="w-2 h-2 rounded-full bg-brand" />
+                    <span aria-hidden="true" className="size-2 rotate-45 bg-[#cbd6ff]" />
                   )}
                 </button>
               );
@@ -160,12 +158,12 @@ export default function Header({
         </div>
       </header>
 
-      {/* Mobile Backdrop Overlay (tapping outside closes menu) */}
+      {/* Mobile Backdrop Overlay */}
       {mobileOpen && (
         <div
           aria-hidden="true"
           onClick={() => setMobileOpen(false)}
-          className="fixed inset-0 z-40 bg-slate-950/25 backdrop-blur-[2px] md:hidden"
+          className="fixed inset-0 z-40 bg-[#070b1d]/60 backdrop-blur-[2px] md:hidden"
         />
       )}
     </>
