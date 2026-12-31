@@ -23,7 +23,7 @@ export default function ContactSection() {
             >
               Liên hệ mình<span className="text-[#aebfff]">.</span>
             </h2>
-            <p className="max-w-[68ch] text-sm/6 text-[#c4cbe6] sm:text-base/7">
+            <p className="text-sm sm:text-base leading-[1.85] text-[#c4cbe6]">
               Kết nối để trao đổi về cơ hội hợp tác trong lĩnh vực truyền thông và Marketing.
             </p>
           </div>

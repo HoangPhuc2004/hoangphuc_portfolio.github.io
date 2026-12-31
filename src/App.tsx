@@ -219,7 +219,7 @@ export default function App() {
                     <span className="text-[#b6c7ff]">.</span>
                   </h1>
 
-                  <p className="max-w-[64ch] text-sm/6 sm:text-base/7 text-[#edf1ff]">
+                  <p className="max-w-[72ch] text-sm sm:text-base leading-[1.8] text-[#edf1ff]">
                     {PROFILE.bio}
                   </p>
 
@@ -282,7 +282,7 @@ export default function App() {
               <h2 id="education-heading" className={SECTION_HEADING}>
                 Hành trình học thuật &amp; Chứng chỉ<span className="text-[#aebfff]">.</span>
               </h2>
-              <p className="max-w-[68ch] text-sm/6 text-[#c4cbe6] sm:text-base/7">
+              <p className="text-sm sm:text-base leading-[1.85] text-[#c4cbe6]">
                 Nền tảng bài bản về Thương mại điện tử, Marketing và Truyền thông thương hiệu,
                 kết hợp các chứng chỉ thực chiến quốc tế.
               </p>
@@ -353,7 +353,7 @@ export default function App() {
                 <h2 id="skills-heading" className={SECTION_HEADING}>
                   Năng lực &amp; Công cụ sáng tạo<span className="text-[#aebfff]">.</span>
                 </h2>
-                <p className="max-w-[68ch] text-sm/6 text-[#c4cbe6] sm:text-base/7">
+                <p className="text-sm sm:text-base leading-[1.85] text-[#c4cbe6]">
                   Sự kết hợp giữa tư duy marketing thương hiệu, nền tảng công cụ số, thiết kế giao
                   diện và kỹ năng kể chuyện giàu cảm xúc.
                 </p>
@@ -439,7 +439,7 @@ export default function App() {
                 <h2 id="projects-heading" className={SECTION_HEADING}>
                   Các dự án<span className="text-[#aebfff]">.</span>
                 </h2>
-                <p className="max-w-[68ch] text-sm/6 text-[#c4cbe6] sm:text-base/7">
+                <p className="text-sm sm:text-base leading-[1.85] text-[#c4cbe6]">
                   Những dự án truyền thông và Marketing mình tham gia trong câu lạc bộ và thời gian
                   thực tập, nơi mình học cách biến ý tưởng thành chiến dịch có độ phủ, có tương tác
                   và tạo ra kết quả thực tế.
