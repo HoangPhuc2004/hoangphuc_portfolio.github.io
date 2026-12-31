@@ -16,19 +16,17 @@ export default function ContactSection() {
     >
       <div className="mx-auto w-full max-w-[1600px] px-5 sm:px-10 lg:px-16">
         <Reveal>
-          <div className="grid gap-5 lg:grid-cols-[1fr_auto] lg:items-end mb-12">
-            <div>
-              <p className="font-mono text-[14px] tracking-[0.12em] uppercase mb-4 text-[#aebfff]">
-                05 / Liên hệ
-              </p>
-              <h2
-                id="contact-heading"
-                className="text-[clamp(2.4rem,5.5vw,5rem)] leading-none font-bold tracking-[-0.06em] text-[#f7f8ff]"
-              >
-                Liên hệ mình<span className="text-[#aebfff]">.</span>
-              </h2>
-            </div>
-            <p className="max-w-[34ch] text-sm/6 text-[#c4cbe6] sm:text-base/7">
+          <div className="space-y-4 mb-12">
+            <p className="font-mono text-[13px] sm:text-[14px] tracking-[0.12em] uppercase text-[#aebfff] whitespace-nowrap">
+              05 / Liên hệ
+            </p>
+            <h2
+              id="contact-heading"
+              className="text-[clamp(1.4rem,3.5vw,3.5rem)] leading-[1.1] font-bold tracking-[-0.04em] text-[#f7f8ff] sm:whitespace-nowrap"
+            >
+              Liên hệ mình<span className="text-[#aebfff]">.</span>
+            </h2>
+            <p className="max-w-[68ch] text-sm/6 text-[#c4cbe6] sm:text-base/7">
               Kết nối để trao đổi về cơ hội hợp tác trong lĩnh vực truyền thông và Marketing.
             </p>
           </div>

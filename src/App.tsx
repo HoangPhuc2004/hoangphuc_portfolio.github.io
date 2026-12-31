@@ -53,37 +53,9 @@ const SKILL_STYLES = {
 } as const;
 
 const FRAME = 'mx-auto w-full max-w-[1600px] px-5 sm:px-10 lg:px-16';
-const NOTE = 'font-mono text-[14px] tracking-[0.12em] uppercase';
-
-function Orbit() {
-  return (
-    <svg
-      aria-hidden="true"
-      viewBox="0 0 580 470"
-      fill="none"
-      className="pointer-events-none absolute top-[10%] right-[-22%] w-[min(100%,640px)] text-white/20 sm:top-[8%] sm:right-[2%]"
-    >
-      <path d="M40 235h500M290 18v434" stroke="currentColor" strokeDasharray="3 7" />
-      <circle cx="290" cy="235" r="184" stroke="currentColor" />
-      <circle cx="290" cy="235" r="133" stroke="currentColor" />
-      <circle cx="290" cy="235" r="82" stroke="currentColor" />
-      <ellipse
-        cx="290"
-        cy="235"
-        rx="252"
-        ry="78"
-        transform="rotate(-28 290 235)"
-        stroke="currentColor"
-      />
-      <path
-        d="M290 216c0 13 6 19 19 19-13 0-19 6-19 19 0-13-6-19-19-19 13 0 19-6 19-19Z"
-        fill="#cbd6ff"
-      />
-      <circle cx="461" cy="166" r="4" fill="#cbd6ff" />
-      <path d="M103 328v16m-8-8h16M471 314v14m-7-7h14" stroke="#cbd6ff" />
-    </svg>
-  );
-}
+const NOTE = 'font-mono text-[13px] sm:text-[14px] tracking-[0.12em] uppercase whitespace-nowrap';
+const SECTION_HEADING =
+  'text-[clamp(1.4rem,3.5vw,3.5rem)] leading-[1.1] font-bold tracking-[-0.04em] text-[#f7f8ff] sm:whitespace-nowrap';
 
 export default function App() {
   const [activeSection, setActiveSection] = useState<SectionId>('about');
@@ -234,20 +206,19 @@ export default function App() {
             aria-hidden="true"
             className="pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(to_right,#ffffff0d_1px,transparent_1px),linear-gradient(to_bottom,#ffffff0d_1px,transparent_1px)] bg-[size:72px_72px] [mask-image:radial-gradient(ellipse_at_72%_50%,black,transparent_85%)]"
           />
-          <Orbit />
 
           <div className={`${FRAME} relative flex min-h-[min(900px,100svh)] flex-col pt-24 sm:pt-28`}>
             <div className="flex flex-1 flex-col justify-end py-10 sm:py-14">
               <Reveal>
-                <div className="max-w-4xl space-y-7">
+                <div className="space-y-7">
                   <div>
                     <p className={`${NOTE} mb-5 flex items-center gap-3 text-[#e0e7ff]`}>
-                      <span aria-hidden="true" className="h-px w-7 bg-current" />
+                      <span aria-hidden="true" className="h-px w-7 bg-current shrink-0" />
                       Xin chào, mình là
                     </p>
                     <h1
                       id="intro-heading"
-                      className="text-[clamp(2.9rem,8.5vw,8rem)] leading-[0.98] font-bold tracking-[-0.06em] text-[#f7f8ff] drop-shadow-sm"
+                      className="text-[clamp(1.7rem,5.6vw,5.75rem)] leading-[1.06] font-bold tracking-[-0.045em] text-[#f7f8ff] drop-shadow-sm whitespace-nowrap"
                     >
                       {PROFILE.fullName}
                       <span className="text-[#b6c7ff]">.</span>
@@ -313,17 +284,12 @@ export default function App() {
           className={`${FRAME} scroll-mt-20 py-16 sm:py-24`}
         >
           <Reveal>
-            <div className="grid gap-5 lg:grid-cols-[1fr_auto] lg:items-end">
-              <div>
-                <p className={`${NOTE} mb-4 text-[#aebfff]`}>02 / Học vấn</p>
-                <h2
-                  id="education-heading"
-                  className="text-[clamp(2.4rem,5.5vw,5rem)] leading-none font-bold tracking-[-0.06em]"
-                >
-                  Hành trình học thuật &amp; Chứng chỉ<span className="text-[#aebfff]">.</span>
-                </h2>
-              </div>
-              <p className="max-w-[38ch] text-sm/6 text-[#c4cbe6] sm:text-base/7">
+            <div className="space-y-4">
+              <p className={`${NOTE} text-[#aebfff]`}>02 / Học vấn</p>
+              <h2 id="education-heading" className={SECTION_HEADING}>
+                Hành trình học thuật &amp; Chứng chỉ<span className="text-[#aebfff]">.</span>
+              </h2>
+              <p className="max-w-[68ch] text-sm/6 text-[#c4cbe6] sm:text-base/7">
                 Nền tảng bài bản về Thương mại điện tử, Marketing và Truyền thông thương hiệu,
                 kết hợp các chứng chỉ thực chiến quốc tế.
               </p>
@@ -390,17 +356,12 @@ export default function App() {
         >
           <div className={FRAME}>
             <Reveal>
-              <div className="grid gap-5 lg:grid-cols-[1fr_auto] lg:items-end mb-12">
-                <div>
-                  <p className={`${NOTE} mb-4 text-[#aebfff]`}>03 / Kỹ năng</p>
-                  <h2
-                    id="skills-heading"
-                    className="text-[clamp(2.4rem,5.5vw,5rem)] leading-none font-bold tracking-[-0.06em]"
-                  >
-                    Năng lực &amp; Công cụ sáng tạo<span className="text-[#aebfff]">.</span>
-                  </h2>
-                </div>
-                <p className="max-w-[38ch] text-sm/6 text-[#c4cbe6] sm:text-base/7">
+              <div className="space-y-4 mb-12">
+                <p className={`${NOTE} text-[#aebfff]`}>03 / Kỹ năng</p>
+                <h2 id="skills-heading" className={SECTION_HEADING}>
+                  Năng lực &amp; Công cụ sáng tạo<span className="text-[#aebfff]">.</span>
+                </h2>
+                <p className="max-w-[68ch] text-sm/6 text-[#c4cbe6] sm:text-base/7">
                   Sự kết hợp giữa tư duy marketing thương hiệu, nền tảng công cụ số, thiết kế giao
                   diện và kỹ năng kể chuyện giàu cảm xúc.
                 </p>
@@ -482,17 +443,12 @@ export default function App() {
         >
           <div className={FRAME}>
             <Reveal>
-              <div className="grid gap-5 lg:grid-cols-[1fr_auto] lg:items-end mb-12">
-                <div>
-                  <p className={`${NOTE} mb-4 text-[#aebfff]`}>04 / Dự án &amp; Chiến dịch</p>
-                  <h2
-                    id="projects-heading"
-                    className="text-[clamp(2.4rem,5.5vw,5rem)] leading-none font-bold tracking-[-0.06em]"
-                  >
-                    Các dự án<span className="text-[#aebfff]">.</span>
-                  </h2>
-                </div>
-                <p className="max-w-[44ch] text-sm/6 text-[#c4cbe6] sm:text-base/7">
+              <div className="space-y-4 mb-12">
+                <p className={`${NOTE} text-[#aebfff]`}>04 / Dự án &amp; Chiến dịch</p>
+                <h2 id="projects-heading" className={SECTION_HEADING}>
+                  Các dự án<span className="text-[#aebfff]">.</span>
+                </h2>
+                <p className="max-w-[68ch] text-sm/6 text-[#c4cbe6] sm:text-base/7">
                   Những dự án truyền thông và Marketing mình tham gia trong câu lạc bộ và thời gian
                   thực tập, nơi mình học cách biến ý tưởng thành chiến dịch có độ phủ, có tương tác
                   và tạo ra kết quả thực tế.

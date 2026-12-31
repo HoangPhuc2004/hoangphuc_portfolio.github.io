@@ -77,7 +77,7 @@ export default function Header({
           <button
             type="button"
             onClick={handleLogoClick}
-            className="inline-flex min-h-11 items-center gap-3 text-left font-semibold tracking-tight text-[#f7f8ff] hover:text-[#cbd6ff] transition-colors cursor-pointer"
+            className="inline-flex min-h-11 items-center gap-3 text-left font-semibold tracking-tight text-[#f7f8ff] hover:text-[#cbd6ff] transition-colors cursor-pointer whitespace-nowrap"
             aria-label="Về đầu trang"
           >
             <span aria-hidden="true" className="size-2 rotate-45 bg-[#cbd6ff] shrink-0" />
@@ -94,7 +94,7 @@ export default function Header({
                   type="button"
                   onClick={() => onNavigate(item.id)}
                   aria-current={isActive ? 'location' : undefined}
-                  className={`inline-flex min-h-11 items-center text-sm font-medium underline-offset-8 transition-colors cursor-pointer ${
+                  className={`inline-flex min-h-11 items-center text-sm font-medium underline-offset-8 transition-colors cursor-pointer whitespace-nowrap ${
                     isActive
                       ? 'text-[#f7f8ff] underline decoration-[#cbd6ff] decoration-2'
                       : 'text-[#edf1ff]/85 hover:text-[#f7f8ff] hover:underline'
@@ -107,7 +107,7 @@ export default function Header({
           </nav>
 
           {/* Right Meta Label */}
-          <span className="hidden lg:block font-mono text-[13px] tracking-[0.12em] uppercase text-[#d8e1ff]">
+          <span className="hidden lg:block font-mono text-[13px] tracking-[0.12em] uppercase text-[#d8e1ff] whitespace-nowrap">
             Việt Nam / GMT+7
           </span>
 
