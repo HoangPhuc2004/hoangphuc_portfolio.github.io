@@ -12,14 +12,11 @@ export default function ContactSection() {
     <section
       id="contact"
       aria-labelledby="contact-heading"
-      className="scroll-mt-20 border-t border-[#435591] py-16 sm:py-24"
+      className="scroll-mt-20 border-t border-[#435591] pt-8 sm:pt-12 pb-14 sm:pb-20"
     >
       <div className="mx-auto w-full max-w-[1600px] px-5 sm:px-10 lg:px-16">
         <Reveal>
-          <div className="space-y-4 mb-12">
-            <p className="font-mono text-[13px] sm:text-[14px] tracking-[0.12em] uppercase text-[#aebfff] whitespace-nowrap">
-              05 / Liên hệ
-            </p>
+          <div className="space-y-3 mb-10">
             <h2
               id="contact-heading"
               className="text-[clamp(1.4rem,3.5vw,3.5rem)] leading-[1.1] font-bold tracking-[-0.04em] text-[#f7f8ff] sm:whitespace-nowrap"

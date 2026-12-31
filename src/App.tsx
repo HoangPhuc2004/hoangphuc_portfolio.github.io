@@ -207,23 +207,17 @@ export default function App() {
             className="pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(to_right,#ffffff0d_1px,transparent_1px),linear-gradient(to_bottom,#ffffff0d_1px,transparent_1px)] bg-[size:72px_72px] [mask-image:radial-gradient(ellipse_at_72%_50%,black,transparent_85%)]"
           />
 
-          <div className={`${FRAME} relative flex min-h-[min(900px,100svh)] flex-col pt-24 sm:pt-28`}>
-            <div className="flex flex-1 flex-col justify-end py-10 sm:py-14">
+          <div className={`${FRAME} relative flex min-h-[min(860px,100svh)] flex-col pt-20 sm:pt-22`}>
+            <div className="flex flex-1 flex-col justify-start pt-6 sm:pt-10 pb-8 sm:pb-12">
               <Reveal>
-                <div className="space-y-7">
-                  <div>
-                    <p className={`${NOTE} mb-5 flex items-center gap-3 text-[#e0e7ff]`}>
-                      <span aria-hidden="true" className="h-px w-7 bg-current shrink-0" />
-                      Xin chào, mình là
-                    </p>
-                    <h1
-                      id="intro-heading"
-                      className="text-[clamp(1.7rem,5.6vw,5.75rem)] leading-[1.06] font-bold tracking-[-0.045em] text-[#f7f8ff] drop-shadow-sm whitespace-nowrap"
-                    >
-                      {PROFILE.fullName}
-                      <span className="text-[#b6c7ff]">.</span>
-                    </h1>
-                  </div>
+                <div className="space-y-6">
+                  <h1
+                    id="intro-heading"
+                    className="text-[clamp(1.7rem,5.6vw,5.75rem)] leading-[1.06] font-bold tracking-[-0.045em] text-[#f7f8ff] drop-shadow-sm whitespace-nowrap"
+                  >
+                    {PROFILE.fullName}
+                    <span className="text-[#b6c7ff]">.</span>
+                  </h1>
 
                   <p className="max-w-[64ch] text-sm/6 sm:text-base/7 text-[#edf1ff]">
                     {PROFILE.bio}
@@ -281,11 +275,10 @@ export default function App() {
         <section
           id="education"
           aria-labelledby="education-heading"
-          className={`${FRAME} scroll-mt-20 py-16 sm:py-24`}
+          className={`${FRAME} scroll-mt-20 pt-8 sm:pt-12 pb-14 sm:pb-20`}
         >
           <Reveal>
-            <div className="space-y-4">
-              <p className={`${NOTE} text-[#aebfff]`}>02 / Học vấn</p>
+            <div className="space-y-3">
               <h2 id="education-heading" className={SECTION_HEADING}>
                 Hành trình học thuật &amp; Chứng chỉ<span className="text-[#aebfff]">.</span>
               </h2>
@@ -352,12 +345,11 @@ export default function App() {
         <section
           id="skills"
           aria-labelledby="skills-heading"
-          className="scroll-mt-20 border-t border-[#435591] py-16 sm:py-24"
+          className="scroll-mt-20 border-t border-[#435591] pt-8 sm:pt-12 pb-14 sm:pb-20"
         >
           <div className={FRAME}>
             <Reveal>
-              <div className="space-y-4 mb-12">
-                <p className={`${NOTE} text-[#aebfff]`}>03 / Kỹ năng</p>
+              <div className="space-y-3 mb-10">
                 <h2 id="skills-heading" className={SECTION_HEADING}>
                   Năng lực &amp; Công cụ sáng tạo<span className="text-[#aebfff]">.</span>
                 </h2>
@@ -439,12 +431,11 @@ export default function App() {
         <section
           id="projects"
           aria-labelledby="projects-heading"
-          className="scroll-mt-20 border-t border-[#435591] py-16 sm:py-24"
+          className="scroll-mt-20 border-t border-[#435591] pt-8 sm:pt-12 pb-14 sm:pb-20"
         >
           <div className={FRAME}>
             <Reveal>
-              <div className="space-y-4 mb-12">
-                <p className={`${NOTE} text-[#aebfff]`}>04 / Dự án &amp; Chiến dịch</p>
+              <div className="space-y-3 mb-10">
                 <h2 id="projects-heading" className={SECTION_HEADING}>
                   Các dự án<span className="text-[#aebfff]">.</span>
                 </h2>
