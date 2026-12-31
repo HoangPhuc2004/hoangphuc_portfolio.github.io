@@ -239,8 +239,14 @@ export default function App() {
           </div>
         </section>
 
-        {/* Lower sections wrapper with bright blue + navy gradient */}
-        <div className="relative bg-[#0d1430] bg-[radial-gradient(ellipse_at_86%_14%,rgba(72,149,255,0.34)_0%,transparent_46%),radial-gradient(ellipse_at_10%_48%,rgba(41,98,255,0.38)_0%,transparent_50%),radial-gradient(ellipse_at_84%_82%,rgba(56,189,248,0.24)_0%,transparent_48%),linear-gradient(180deg,#0d1430_0%,#122770_26%,#1a3fc4_56%,#132873_84%,#0d1430_100%)]">
+        {/* Lower sections wrapper with bright blue + navy gradient and grain texture */}
+        <div className="relative overflow-hidden bg-[#0d1430] bg-[radial-gradient(ellipse_at_86%_14%,rgba(72,149,255,0.34)_0%,transparent_46%),radial-gradient(ellipse_at_10%_48%,rgba(41,98,255,0.38)_0%,transparent_50%),radial-gradient(ellipse_at_84%_82%,rgba(56,189,248,0.24)_0%,transparent_48%),linear-gradient(180deg,#0d1430_0%,#122770_26%,#1a3fc4_56%,#132873_84%,#0d1430_100%)]">
+          {/* Grain texture overlay (opacity 75%) */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 z-0 opacity-75 mix-blend-soft-light bg-[url('data:image/svg+xml,%3Csvg%20viewBox%3D%220%200%20200%20200%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cfilter%20id%3D%22n%22%3E%3CfeTurbulence%20type%3D%22fractalNoise%22%20baseFrequency%3D%220.8%22%20numOctaves%3D%224%22%20stitchTiles%3D%22stitch%22%2F%3E%3C%2Ffilter%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20filter%3D%22url(%23n)%22%2F%3E%3C%2Fsvg%3E')] bg-repeat bg-[size:180px_180px]"
+          />
+          <div className="relative z-10">
           {/* 2. EDUCATION & CERTIFICATIONS (#education) */}
         <section
           id="education"
@@ -467,6 +473,7 @@ export default function App() {
 
         {/* 5. CONTACT (#contact) */}
         <ContactSection />
+          </div>
         </div>
       </main>
 
