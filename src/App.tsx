@@ -190,7 +190,7 @@ export default function App() {
           className="relative isolate overflow-hidden bg-[#1535b0]"
         >
           <img
-            src={`${import.meta.env.BASE_URL}images/hero-bg.png`}
+            src={`${import.meta.env.BASE_URL}images/hero-bg.png?v=2`}
             alt={`Ảnh nền giới thiệu của ${PROFILE.fullName}`}
             className="absolute inset-0 -z-20 h-full w-full object-cover object-center"
           />
