@@ -228,14 +228,17 @@ export default function App() {
         <section
           id="education"
           aria-labelledby="education-heading"
-          className={`${FRAME} scroll-mt-20 pt-8 sm:pt-12 pb-14 sm:pb-20`}
+          className={`${FRAME} scroll-mt-20 pt-5 sm:pt-7 pb-10 sm:pb-12`}
         >
           <Reveal>
-            <div className="space-y-3 mb-10">
-              <h2 id="education-heading" className={SECTION_HEADING}>
+            <div className="space-y-1.5 mb-5">
+              <h2
+                id="education-heading"
+                className="text-[clamp(1.35rem,3vw,2.85rem)] leading-[1.1] font-bold tracking-[-0.04em] text-[#f7f8ff] sm:whitespace-nowrap"
+              >
                 Hành trình học thuật &amp; Chứng chỉ<span className="text-[#aebfff]">.</span>
               </h2>
-              <p className="text-sm sm:text-base leading-[1.85] text-[#c4cbe6]">
+              <p className="text-sm leading-[1.65] text-[#c4cbe6]">
                 Nền tảng bài bản về Thương mại điện tử, Marketing và Truyền thông thương hiệu,
                 kết hợp các chứng chỉ thực chiến quốc tế.
               </p>
@@ -246,27 +249,27 @@ export default function App() {
             <div className="rounded-xl border border-[#435591] bg-[#0f183b]/75 backdrop-blur-xs overflow-hidden">
               <div className="grid grid-cols-1 lg:grid-cols-12">
                 {/* Left Column: Formal Education Timeline + Key Academic Metrics */}
-                <div className="lg:col-span-5 p-6 sm:p-8 lg:p-10 border-b lg:border-b-0 lg:border-r border-[#435591]/70 flex flex-col justify-between gap-8">
-                  <div className="space-y-7">
-                    <div className="flex items-center gap-2.5 text-[#aebfff]">
+                <div className="lg:col-span-5 p-5 sm:p-6 lg:p-7 border-b lg:border-b-0 lg:border-r border-[#435591]/70 flex flex-col justify-between gap-5">
+                  <div className="space-y-4">
+                    <div className="flex items-center gap-2 text-[#aebfff]">
                       <GraduationCap className="w-4 h-4 shrink-0" />
-                      <p className="font-mono text-[12px] tracking-[0.16em] uppercase font-semibold">
+                      <p className="font-mono text-[11px] tracking-[0.16em] uppercase font-semibold">
                         Học vấn chính quy
                       </p>
                     </div>
 
-                    <div className="space-y-6">
+                    <div className="space-y-4">
                       {EDUCATION_ITEMS.map((item) => (
                         <article
                           key={item.id}
-                          className="relative pl-6 border-l border-[#435591]"
+                          className="relative pl-5 border-l border-[#435591]"
                         >
                           <span
                             aria-hidden="true"
                             className="absolute -left-[4.5px] top-1.5 size-2 rounded-full bg-[#cbd6ff]"
                           />
-                          <div className="flex flex-wrap items-center justify-between gap-2 mb-2.5">
-                            <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#aebfff] font-semibold">
+                          <div className="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+                            <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#aebfff] font-semibold">
                               {item.period}
                             </span>
                             {item.badge && (
@@ -275,13 +278,13 @@ export default function App() {
                               </span>
                             )}
                           </div>
-                          <h3 className="text-xl sm:text-2xl leading-snug font-bold text-[#f7f8ff]">
+                          <h3 className="text-lg sm:text-xl leading-snug font-bold text-[#f7f8ff]">
                             {item.school}
                           </h3>
-                          <p className="text-sm font-medium text-[#b2c3ff] mt-1.5">
+                          <p className="text-[13px] font-medium text-[#b2c3ff] mt-1">
                             {item.major}
                           </p>
-                          <p className="mt-3 text-sm leading-[1.8] text-[#dbe2ff]">
+                          <p className="mt-2 text-[13px] leading-[1.6] text-[#dbe2ff]">
                             {item.description}
                           </p>
                         </article>
@@ -290,28 +293,28 @@ export default function App() {
                   </div>
 
                   {/* Editorial Metrics Strip */}
-                  <div className="border-t border-[#435591]/70 pt-6 grid grid-cols-3 gap-4">
+                  <div className="border-t border-[#435591]/70 pt-4 grid grid-cols-3 gap-3">
                     <div>
-                      <p className="text-2xl sm:text-3xl leading-none font-bold text-[#f7f8ff] tracking-tight">
+                      <p className="text-2xl leading-none font-bold text-[#f7f8ff] tracking-tight">
                         3.01
                       </p>
-                      <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#aebfff] mt-2">
+                      <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#aebfff] mt-1.5">
                         Điểm GPA
                       </p>
                     </div>
-                    <div className="border-l border-[#435591]/70 pl-4">
-                      <p className="text-2xl sm:text-3xl leading-none font-bold text-[#f7f8ff] tracking-tight">
+                    <div className="border-l border-[#435591]/70 pl-3.5">
+                      <p className="text-2xl leading-none font-bold text-[#f7f8ff] tracking-tight">
                         2026
                       </p>
-                      <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#aebfff] mt-2">
+                      <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#aebfff] mt-1.5">
                         Tốt nghiệp
                       </p>
                     </div>
-                    <div className="border-l border-[#435591]/70 pl-4">
-                      <p className="text-2xl sm:text-3xl leading-none font-bold text-[#f7f8ff] tracking-tight">
+                    <div className="border-l border-[#435591]/70 pl-3.5">
+                      <p className="text-2xl leading-none font-bold text-[#f7f8ff] tracking-tight">
                         {String(CERTIFICATIONS.length).padStart(2, '0')}
                       </p>
-                      <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#aebfff] mt-2">
+                      <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#aebfff] mt-1.5">
                         Chứng chỉ
                       </p>
                     </div>
@@ -319,11 +322,11 @@ export default function App() {
                 </div>
 
                 {/* Right Column: Editorial Certifications Grid */}
-                <div className="lg:col-span-7 p-6 sm:p-8 lg:p-10 flex flex-col">
-                  <div className="flex flex-wrap items-center justify-between gap-3 pb-5 border-b border-[#435591]/70 mb-6">
-                    <div className="flex items-center gap-2.5 text-[#aebfff]">
+                <div className="lg:col-span-7 p-5 sm:p-6 lg:p-7 flex flex-col">
+                  <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[#435591]/70 mb-4">
+                    <div className="flex items-center gap-2 text-[#aebfff]">
                       <Award className="w-4 h-4 shrink-0" />
-                      <h3 className="font-mono text-[12px] tracking-[0.16em] uppercase font-semibold">
+                      <h3 className="font-mono text-[11px] tracking-[0.16em] uppercase font-semibold">
                         Danh mục Chứng chỉ
                       </h3>
                     </div>
@@ -332,36 +335,36 @@ export default function App() {
                     </span>
                   </div>
 
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 flex-1">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 flex-1">
                     {CERTIFICATIONS.map((cert, index) => (
                       <article
                         key={cert.id}
-                        className={`group rounded-lg border border-[#435591] bg-[#1a285b]/80 p-5 sm:p-6 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 hover:border-[#cbd6ff] hover:bg-[#1f3170] ${
+                        className={`group rounded-lg border border-[#435591] bg-[#1a285b]/80 p-4 flex flex-col justify-between transition-all duration-300 hover:-translate-y-0.5 hover:border-[#cbd6ff] hover:bg-[#1f3170] ${
                           CERTIFICATIONS.length % 2 === 1 && index === 0 ? 'sm:col-span-2' : ''
                         }`}
                       >
                         <div>
-                          <div className="flex items-center justify-between gap-2 mb-3">
-                            <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#aebfff] font-semibold">
+                          <div className="flex items-center justify-between gap-2 mb-2">
+                            <span className="font-mono text-[10.5px] uppercase tracking-[0.14em] text-[#aebfff] font-semibold">
                               {cert.issuer}
                             </span>
-                            <span className="font-mono text-[11px] text-[#dbe2ff] bg-[#121c44] border border-[#435591] px-2.5 py-0.5 rounded">
+                            <span className="font-mono text-[10.5px] text-[#dbe2ff] bg-[#121c44] border border-[#435591] px-2 py-0.5 rounded">
                               {cert.year}
                             </span>
                           </div>
-                          <h4 className="text-lg sm:text-xl leading-snug font-bold text-[#f7f8ff] group-hover:text-[#cbd6ff] transition-colors">
+                          <h4 className="text-base sm:text-[17px] leading-snug font-bold text-[#f7f8ff] group-hover:text-[#cbd6ff] transition-colors">
                             {cert.name}
                           </h4>
-                          <p className="mt-2.5 text-sm leading-[1.75] text-[#dbe2ff]">
+                          <p className="mt-1.5 text-[13px] leading-[1.55] text-[#dbe2ff]">
                             {cert.description}
                           </p>
                         </div>
 
-                        <div className="pt-4 mt-5 border-t border-[#435591]/60 flex items-center justify-between">
-                          <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#c4cbe6]">
+                        <div className="pt-2.5 mt-3 border-t border-[#435591]/60 flex items-center justify-between">
+                          <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-[#c4cbe6]">
                             Chứng nhận chuyên môn
                           </span>
-                          <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#aebfff]">
+                          <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-[#aebfff]">
                             0{index + 1} / 0{CERTIFICATIONS.length}
                           </span>
                         </div>
